@@ -1,0 +1,3142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShubhVivaah — Luxury Indian Wedding Planner</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Great Vibes (for royal scripts) & Cinzel / Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- React & Babel CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            royal: {
+              900: '#2A080C',
+              800: '#4A0E17',
+              700: '#731722',
+              600: '#9E2A2B',
+              500: '#C0392B'
+            },
+            gold: {
+              100: '#FFF9E6',
+              200: '#FDECB2',
+              300: '#F9DC7E',
+              400: '#F3CA4A',
+              500: '#D4AF37',
+              600: '#AA820A',
+              700: '#806000'
+            },
+            emeraldAccent: '#0B3B24'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Cinzel"', 'serif'],
+            script: ['"Great Vibes"', 'cursive']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #120406;
+      color: #F7E7CE;
+      overflow-x: hidden;
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #FFE89E 0%, #D4AF37 50%, #9B7811 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-border-gradient {
+      border-image: linear-gradient(to right, #9B7811, #FFE89E, #9B7811) 1;
+    }
+    .glass-card {
+      background: rgba(42, 8, 12, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+    }
+    .glass-card:hover {
+      border-color: rgba(212, 175, 55, 0.6);
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1a0508;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #AA820A;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- Lucide Icons Bundle Helper -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script type="text/babel">
+    // Universal Auto-Compressor for Local PC Images
+const compressAndReadImage = (file, maxWidth = 1000, quality = 0.75) => {
+  return new Promise((resolve, reject) => {
+    if (!file) return resolve("");
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.onload = (event) => {
+      const img = new Image();
+      img.src = event.target.result;
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        let width = img.width;
+        let height = img.height;
+
+        if (width > maxWidth) {
+          height = Math.round((height * maxWidth) / width);
+          width = maxWidth;
+        }
+
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, width, height);
+
+        // Convert to lightweight JPEG
+        const compressedBase64 = canvas.toDataURL("image/jpeg", quality);
+        resolve(compressedBase64);
+      };
+      img.onerror = (error) => reject(error);
+    };
+    reader.onerror = (error) => reject(error);
+  });
+};
+    const { useState, useEffect, useMemo, useRef } = React;
+
+    // --- PRE-LOADED CULTURE RASSAMS TEMPLATES ---
+    const CULTURE_RASSAMS = {
+      gujarati: [
+        { id: "kankotri", name: "Kankotri Lekhan", date: "2025-11-20", time: "10:00 AM", venue: "Groom's Ancestral Home", photo: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80", notes: "Writing the first wedding invitation and offering to Lord Ganesha" },
+        { id: "ganesh-sthapna", name: "Ganesh Sthapana & Mandap Muhurat", date: "2025-11-21", time: "08:30 AM", venue: "Bride & Groom Respective Residences", photo: "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=80", notes: "Seeking divine blessings for obstacle-free ceremonies" },
+        { id: "mehndi", name: "Royal Mehndi & Sangeet Sandhya", date: "2025-11-22", time: "04:00 PM", venue: "The Grand Heritage Lawn, Ahmedabad", photo: "https://images.unsplash.com/photo-1598387993441-a364f854c3e1?auto=format&fit=crop&w=800&q=80", notes: "Live Dhol, organic Henna artists and Rajasthani folk music" },
+        { id: "haldi", name: "Pithi & Haldi Ceremony", date: "2025-11-23", time: "09:00 AM", venue: "Poolside Courtyard, Hyatt Regency", photo: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80", notes: "Turmeric & sandalwood paste blessing with floral showers" },
+        { id: "mameru", name: "Mameru / Mosalu Ceremony", date: "2025-11-23", time: "03:00 PM", venue: "Grand Ballroom, Hyatt Regency", photo: "https://images.unsplash.com/photo-1545232979-fbf68fe9b10d?auto=format&fit=crop&w=800&q=80", notes: "Maternal uncle gifting traditional sarees, sweets & gold jewelry" },
+        { id: "garba", name: "Dandiya Raas & Garba Night", date: "2025-11-23", time: "08:00 PM", venue: "Karnavati Royal Pavilion", photo: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=80", notes: "Traditional Gujarati garba beats till early morning" },
+        { id: "jaan", name: "Jaan Agman & Hastamelap (Wedding Day)", date: "2025-11-24", time: "06:00 PM", venue: "Taj Skyline Royal Palace Arena", photo: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80", notes: "Baraat entry with vintage cars and traditional royal Mandap pheras" },
+        { id: "reception", name: "Grand Imperial Wedding Reception", date: "2025-11-25", time: "07:30 PM", venue: "Leela Palace Grand Ballrooms", photo: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80", notes: "Gourmet feast with global culinary spreads and live symphony" }
+      ],
+      punjabi: [
+        { id: "roka", name: "Roka & Thaka Ceremony", date: "2025-11-18", time: "11:00 AM", venue: "JW Marriott Club Lawn", photo: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80", notes: "Official family commitment and gift exchange" },
+        { id: "mehndi-sangeet", name: "Dholki, Mehndi & Sangeet", date: "2025-11-22", time: "06:00 PM", venue: "The Heritage Palace", photo: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=80", notes: "Bhangra routines and live Sufi performances" },
+        { id: "haldi-chooda", name: "Maiyan, Haldi & Chooda Ceremony", date: "2025-11-23", time: "10:00 AM", venue: "Hotel Hyatt Courtyard", photo: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80", notes: "Kalire tying and maternal uncle blessings" },
+        { id: "anand-karaj", name: "Baraat & Anand Karaj (Wedding)", date: "2025-11-24", time: "11:00 AM", venue: "Gurudwara Sahib & Palace Banquets", photo: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80", notes: "Four Laavan sacred hymns and royal reception dinner" }
+      ],
+      marathi: [
+        { id: "sakharpuda", name: "Sakharpuda (Engagement)", date: "2025-11-19", time: "10:00 AM", venue: "Groom Estate", photo: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80", notes: "Sweetening the bond with sugar exchange" },
+        { id: "halad-chadhavane", name: "Halad Chadhavane", date: "2025-11-23", time: "09:00 AM", venue: "Bride's Courtyard", photo: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80", notes: "Turmeric application with traditional marathi mangalsutra prayers" },
+        { id: "lagna", name: "Lagna Muhurat & Kanyadaan", date: "2025-11-24", time: "12:15 PM", venue: "Fort JadhavGadh, Pune", photo: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80", notes: "Antarpat ceremony with Shenai and traditional feast" }
+      ],
+      south_indian: [
+        { id: "nischayathartham", name: "Nischayathartham & Vratham", date: "2025-11-21", time: "07:30 AM", venue: "Temple Heritage Hall", photo: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80", notes: "Formal agreement and Vedic prayers" },
+        { id: "mehendi", name: "Kalyana Mehendi & Carnatic Evening", date: "2025-11-22", time: "05:00 PM", venue: "Palace Gardens, Chennai", photo: "https://images.unsplash.com/photo-1598387993441-a364f854c3e1?auto=format&fit=crop&w=800&q=80", notes: "Classical fusion evening with temple decor" },
+        { id: "kasi-yatra", name: "Kasi Yatra & Muhurtham", date: "2025-11-24", time: "06:00 AM", venue: "Chola Imperial Mandapam", photo: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80", notes: "Mangala Vadyam, Oonjal swings, and Kanyadaanam" }
+      ]
+    };
+
+    // Initial default mock items
+    const DEFAULT_WEDDING = {
+      groomName: "Aarav Shah",
+      brideName: "Ananya Patel",
+      weddingDate: "2025-11-24",
+      culture: "gujarati",
+      coverImage: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80",
+      totalBudget: 4500000
+    };
+
+    const DEFAULT_MEMBERS = [
+      {
+        id: "m-1",
+        name: "Rajesh Shah",
+        relation: "Father of the Groom",
+        photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
+        wardrobes: {
+          "garba": {
+            itemTitle: "Silk Embroidered Kurta & Koti",
+            garmentType: "Kurta, Pajama & Royal Bandi Jacket",
+            price: 24500,
+            purchasedOn: "2025-09-12",
+            purchasedFrom: "Manyavar Mohey Luxe Flagship, Ahmedabad",
+            contact: "+91 98250 11223",
+            billReceipt: "",
+            notes: "Raw silk with antique mirror work, paired with mojris",
+            photos: ["https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?auto=format&fit=crop&w=600&q=80"]
+          },
+          "haldi": {
+            itemTitle: "Sun Yellow Lucknowi Chikan Kurta",
+            garmentType: "Chikan Kurta with Dhoti",
+            price: 11000,
+            purchasedOn: "2025-08-20",
+            purchasedFrom: "Sabyasachi Heritage Studio",
+            contact: "+91 98250 99887",
+            billReceipt: "",
+            notes: "Lightweight pure cotton Lucknowi threadwork",
+            photos: ["https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=600&q=80"]
+          }
+        }
+      },
+      {
+        id: "m-2",
+        name: "Bhavna Shah",
+        relation: "Mother of the Groom",
+        photo: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80",
+        wardrobes: {
+          "garba": {
+            itemTitle: "Patola Silk Ghagra Choli with Heavy Zari",
+            garmentType: "Real Patan Patola Choli & Dupatta",
+            price: 68000,
+            purchasedOn: "2025-09-10",
+            purchasedFrom: "Patan Weavers Heritage, Rajkot",
+            contact: "+91 99099 44332",
+            billReceipt: "",
+            notes: "Double Ikat Patola pure silk with gold zari border",
+            photos: ["https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80"]
+          }
+        }
+      }
+    ];
+
+    const DEFAULT_DECOR = {
+      "haldi": {
+        vendorName: "Marigold & Sunshine Luxury Decor",
+        contactPerson: "Kavita Singhania (+91 98765 43210)",
+        billAmount: 185000,
+        paidAmount: 100000,
+        theme: "Vibrant Genda Phool Waterfall & Turkish Bohemian Yellow Canopy",
+        notes: "Includes brass urns, marigold curtains, brass urlis with fresh rose petals, and custom photo-booth swing.",
+        photos: [
+          "https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      "garba": {
+        vendorName: "Royal Ambience Productions",
+        contactPerson: "Hardik Trivedi (+91 97234 56789)",
+        billAmount: 420000,
+        paidAmount: 250000,
+        theme: "Kutch Mirror-work Palace Mandap with 2000 Fairy Lights",
+        notes: "Central circular stage for Orchestra, LED wall backdrops, hanging oxidized brass lamps.",
+        photos: [
+          "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      "jaan": {
+        vendorName: "Imperial Mandap & Royal Lighting Co.",
+        contactPerson: "Vikram Rathore (+91 99881 22334)",
+        billAmount: 750000,
+        paidAmount: 400000,
+        theme: "Rajputana Royal Mandap with Floating Rose Lotus Pond",
+        notes: "Gold carved pillars, pure rajnigandha flower chandelier, amphitheater seating.",
+        photos: [
+          "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80"
+        ]
+      }
+    };
+
+    const DEFAULT_FOOD = {
+      "garba": {
+        caterer: "Maharaja Royal Banquets Catering",
+        contactPerson: "Chef Jayesh Joshi (+91 98240 12345)",
+        billAmount: 380000,
+        menuTitle: "Royal Kathiyawadi & Continental Live Fusion",
+        starters: ["Puffed Paneer Tikka in Kulhad", "Corn & Cheese Handvo Bites", "Mini Dal Kachori with 4 Chutneys", "Tacos with Guacamole Khakhra base"],
+        mains: ["Ringna No Olo with Bajra Rotla & White Makhan", "Paneer Lababdar", "Sev Tameta Nu Shaak", "Gujarati Khatti Meethi Dal & Steamed Basmati", "Gujarati Kadhi & Khichdi"],
+        desserts: ["Live Hot Jalebi with Rabdi", "Sitaphal Basundi in Terracotta", "Gulab Jamun with Pistachio Crunch"],
+        beverages: ["Masala Chas (Buttermilk)", "Aam Panna Royal", "Mocktail Bar (Virgin Mojito, Berry Sangria)"]
+      },
+      "haldi": {
+        caterer: "Saffron Street Street-Food Experience",
+        contactPerson: "Sunil Parmar (+91 94260 55443)",
+        billAmount: 140000,
+        menuTitle: "Street Chaat Express & Refreshing Coolers",
+        starters: ["Dahi Puri with Mint Caviar", "Khaman Dhokla Platter", "Crispy Aloo Chaat"],
+        mains: ["Amritsari Chole with Fluffy Bhature", "Pulao with Burani Raita"],
+        desserts: ["Kulfi Falooda Tubes", "Moong Dal Halwa"],
+        beverages: ["Fresh Sugarcane Juice with Ginger Lemon", "Thandai with Saffron & Crushed Almonds"]
+      }
+    };
+
+    const DEFAULT_SONGS = [
+      { id: "s1", event: "garba", title: "Chogada Tara (Live Royal Garba)", artist: "Darshan Raval & Asees Kaur", duration: "4:12", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3", bg: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1600&q=80" },
+      { id: "s2", event: "garba", title: "Nagada Sang Dhol Baje", artist: "Shreya Ghoshal & Osman Mir", duration: "5:23", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3", bg: "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=1600&q=80" },
+      { id: "s3", event: "haldi", title: "Kabira (Encore) - Acoustic Royal", artist: "Arijit Singh & Harshdeep Kaur", duration: "3:45", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3", bg: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1600&q=80" },
+      { id: "s4", event: "haldi", title: "Genda Phool - Folk Wedding Symphony", artist: "Badshah & Payal Dev", duration: "3:10", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3", bg: "https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?auto=format&fit=crop&w=1600&q=80" },
+      { id: "s5", event: "jaan", title: "Din Shagna Da (Bridal Entry)", artist: "Jasleen Royal", duration: "3:58", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3", bg: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80" },
+      { id: "s6", event: "jaan", title: "Kudmayi (Royal Wedding Version)", artist: "Shahid Mallya", duration: "4:30", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3", bg: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1600&q=80" }
+    ];
+
+    // Helper: Format Currency in INR
+    const formatINR = (val) => {
+      const num = Number(val) || 0;
+      return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(num);
+    };
+
+    // Helper: Countdown hook
+    const useCountdown = (targetDateStr) => {
+      const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0, isPast: false });
+
+      useEffect(() => {
+        if (!targetDateStr) return;
+        const calculate = () => {
+          const target = new Date(targetDateStr).getTime();
+          const now = new Date().getTime();
+          const diff = target - now;
+
+          if (diff <= 0) {
+            setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0, isPast: true });
+          } else {
+            setTimeLeft({
+              days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+              hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+              minutes: Math.floor((diff / 1000 / 60) % 60),
+              seconds: Math.floor((diff / 1000) % 60),
+              isPast: false
+            });
+          }
+        };
+
+        calculate();
+        const interval = setInterval(calculate, 1000);
+        return () => clearInterval(interval);
+      }, [targetDateStr]);
+
+      return timeLeft;
+    };
+
+    // --- MAIN APP COMPONENT ---
+    function WeddingApp() {
+      // LocalStorage Syncing States
+      const [currentUser, setCurrentUser] = useState(() => {
+        const saved = localStorage.getItem("vivaah_user");
+        return saved ? JSON.parse(saved) : null;
+      });
+
+      const [weddingData, setWeddingData] = useState(() => {
+        const saved = localStorage.getItem("vivaah_wedding");
+        return saved ? JSON.parse(saved) : DEFAULT_WEDDING;
+      });
+
+      const [eventsList, setEventsList] = useState(() => {
+        const saved = localStorage.getItem("vivaah_events");
+        return saved ? JSON.parse(saved) : CULTURE_RASSAMS.gujarati;
+      });
+
+      const [familyMembers, setFamilyMembers] = useState(() => {
+        const saved = localStorage.getItem("vivaah_members");
+        return saved ? JSON.parse(saved) : DEFAULT_MEMBERS;
+      });
+
+      const [decorData, setDecorData] = useState(() => {
+        const saved = localStorage.getItem("vivaah_decor");
+        return saved ? JSON.parse(saved) : DEFAULT_DECOR;
+      });
+
+      const [foodData, setFoodData] = useState(() => {
+        const saved = localStorage.getItem("vivaah_food");
+        return saved ? JSON.parse(saved) : DEFAULT_FOOD;
+      });
+
+      const [galleryPhotos, setGalleryPhotos] = useState(() => {
+        const saved = localStorage.getItem("vivaah_gallery");
+        return saved ? JSON.parse(saved) : [
+          { id: "g1", eventId: "garba", title: "Garba Night Swirls", url: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=80", type: "photo" },
+          { id: "g2", eventId: "haldi", title: "Golden Turmeric Smears", url: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80", type: "photo" },
+          { id: "g3", eventId: "mehndi", title: "Bridal Henna Mandala", url: "https://images.unsplash.com/photo-1598387993441-a364f854c3e1?auto=format&fit=crop&w=800&q=80", type: "photo" },
+          { id: "g4", eventId: "jaan", title: "The Royal Varmala Moment", url: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80", type: "photo" }
+        ];
+      });
+
+      // Navigation Route Simulation
+      const [currentView, setCurrentView] = useState("dashboard"); // login, register, onboarding, dashboard, rassams, family, family-clothes, decor, decor-detail, food, food-detail, finance, music, gallery
+      const [selectedFamilyMember, setSelectedFamilyMember] = useState(null);
+      const [selectedEventId, setSelectedEventId] = useState(null);
+      const [userProfileDropdown, setUserProfileDropdown] = useState(false);
+      const [editWeddingModal, setEditWeddingModal] = useState(false);
+
+      // Save to localStorage effect
+      useEffect(() => {
+        if (currentUser) localStorage.setItem("vivaah_user", JSON.stringify(currentUser));
+        else localStorage.removeItem("vivaah_user");
+      }, [currentUser]);
+
+      useEffect(() => {
+        localStorage.setItem("vivaah_wedding", JSON.stringify(weddingData));
+      }, [weddingData]);
+
+      useEffect(() => {
+        localStorage.setItem("vivaah_events", JSON.stringify(eventsList));
+      }, [eventsList]);
+
+      useEffect(() => {
+        localStorage.setItem("vivaah_members", JSON.stringify(familyMembers));
+      }, [familyMembers]);
+
+      useEffect(() => {
+        localStorage.setItem("vivaah_decor", JSON.stringify(decorData));
+      }, [decorData]);
+
+      useEffect(() => {
+        localStorage.setItem("vivaah_food", JSON.stringify(foodData));
+      }, [foodData]);
+
+      useEffect(() => {
+        localStorage.setItem("vivaah_gallery", JSON.stringify(galleryPhotos));
+      }, [galleryPhotos]);
+
+      // Handle unauthenticated user state
+      useEffect(() => {
+        if (!currentUser) {
+          setCurrentView("login");
+        }
+      }, [currentUser]);
+
+      // --- LOGOUT ---
+      const handleLogout = () => {
+        setCurrentUser(null);
+        setCurrentView("login");
+        setUserProfileDropdown(false);
+      };
+
+      // --- NAVIGATION HELPER ---
+      const navigateTo = (view, param = null) => {
+        if (view === "family-clothes" && param) {
+          setSelectedFamilyMember(param);
+        }
+        if ((view === "decor-detail" || view === "food-detail") && param) {
+          setSelectedEventId(param);
+        }
+        setCurrentView(view);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      // --- AUTH PAGES ---
+      if (!currentUser) {
+        if (currentView === "register") {
+          return <RegisterView onRegisterSuccess={(user) => {
+            setCurrentUser(user);
+            setCurrentView("onboarding");
+          }} onGoLogin={() => setCurrentView("login")} />;
+        }
+        return <LoginView onLoginSuccess={(user, isFirstTime) => {
+          setCurrentUser(user);
+          if (isFirstTime || !user.hasCompletedTour) setCurrentView("onboarding");
+          else setCurrentView("dashboard");
+        }} onGoRegister={() => setCurrentView("register")} />;
+      }
+
+      // --- ONBOARDING TOUR ---
+      if (currentView === "onboarding") {
+        return (
+          <OnboardingTour
+            weddingData={weddingData}
+            onComplete={(newWedding, chosenCulture) => {
+              setWeddingData(newWedding);
+              if (CULTURE_RASSAMS[chosenCulture]) {
+                setEventsList(CULTURE_RASSAMS[chosenCulture]);
+              }
+              const updatedUser = { ...currentUser, hasCompletedTour: true };
+              setCurrentUser(updatedUser);
+              setCurrentView("dashboard");
+            }}
+            onSkip={() => {
+              const updatedUser = { ...currentUser, hasCompletedTour: true };
+              setCurrentUser(updatedUser);
+              setCurrentView("dashboard");
+            }}
+          />
+        );
+      }
+
+      // --- MAIN SHELL ---
+      return (
+        <div className="min-h-screen bg-gradient-to-br from-[#1b0509] via-[#120406] to-[#25080e] text-gold-100 flex flex-col font-sans">
+          {/* Top Royal Navbar */}
+          <header className="sticky top-0 z-50 glass-card border-b border-gold-500/30 px-4 md:px-8 py-3">
+            <div className="max-w-7xl mx-auto flex items-center justify-between">
+              {/* Logo / Branding */}
+              <div className="flex items-center space-x-3 cursor-pointer" onClick={() => navigateTo("dashboard")}>
+                <div className="w-11 h-11 rounded-full bg-gradient-to-tr from-gold-600 via-gold-400 to-amber-200 p-0.5 shadow-lg shadow-gold-500/20">
+                  <div className="w-full h-full bg-royal-900 rounded-full flex items-center justify-center">
+                    <span className="font-serif font-black text-xl text-gold-400">ॐ</span>
+                  </div>
+                </div>
+                <div>
+                  <h1 className="font-serif text-xl md:text-2xl font-bold tracking-wider gold-gradient-text uppercase">
+                    Shubh Vivaah
+                  </h1>
+                  <p className="text-[10px] tracking-widest text-gold-300/70 uppercase">
+                    {weddingData.groomName} &hearts; {weddingData.brideName}
+                  </p>
+                </div>
+              </div>
+
+              {/* Quick Nav Links */}
+              <nav className="hidden lg:flex items-center space-x-1 font-serif text-sm">
+                <NavButton active={currentView === 'dashboard'} onClick={() => navigateTo("dashboard")}>Dashboard</NavButton>
+                <NavButton active={currentView === 'rassams'} onClick={() => navigateTo("rassams")}>Rassams / Events</NavButton>
+                <NavButton active={currentView === 'family' || currentView === 'family-clothes'} onClick={() => navigateTo("family")}>Wardrobe & Family</NavButton>
+                <NavButton active={currentView === 'decor' || currentView === 'decor-detail'} onClick={() => navigateTo("decor")}>Decor</NavButton>
+                <NavButton active={currentView === 'food' || currentView === 'food-detail'} onClick={() => navigateTo("food")}>Food & Menu</NavButton>
+                <NavButton active={currentView === 'finance'} onClick={() => navigateTo("finance")}>Finance & Bills</NavButton>
+                <NavButton active={currentView === 'music'} onClick={() => navigateTo("music")}>Music Lounge</NavButton>
+                <NavButton active={currentView === 'gallery'} onClick={() => navigateTo("gallery")}>Media Vault</NavButton>
+              </nav>
+
+              {/* Profile & Action Dropdown */}
+              <div className="relative">
+                <button
+                  onClick={() => setUserProfileDropdown(!userProfileDropdown)}
+                  className="flex items-center space-x-2 bg-royal-800/80 hover:bg-royal-700/80 border border-gold-500/40 px-3 py-1.5 rounded-full transition-all duration-300"
+                >
+                  <div className="w-7 h-7 rounded-full bg-gold-500 text-royal-900 font-bold flex items-center justify-center text-xs">
+                    {currentUser.name ? currentUser.name.charAt(0).toUpperCase() : 'U'}
+                  </div>
+                  <span className="text-xs font-semibold tracking-wide text-gold-200 hidden sm:inline-block max-w-[100px] truncate">
+                    {currentUser.name || currentUser.username}
+                  </span>
+                  <span className="text-gold-400 text-xs">▾</span>
+                </button>
+
+                {userProfileDropdown && (
+                  <div className="absolute right-0 mt-2 w-56 glass-card rounded-xl shadow-2xl py-2 z-50 border border-gold-500/40">
+                    <div className="px-4 py-2 border-b border-gold-500/20">
+                      <p className="text-xs text-gold-400">Signed in as</p>
+                      <p className="text-sm font-semibold text-white truncate">{currentUser.email || currentUser.username}</p>
+                    </div>
+                    <button
+                      onClick={() => { setUserProfileDropdown(false); setEditWeddingModal(true); }}
+                      className="w-full text-left px-4 py-2 text-xs text-gold-200 hover:bg-gold-500/20 flex items-center space-x-2"
+                    >
+                      <span>💍</span>
+                      <span>Edit Wedding Details</span>
+                    </button>
+                    <button
+                      onClick={() => { setUserProfileDropdown(false); navigateTo("onboarding"); }}
+                      className="w-full text-left px-4 py-2 text-xs text-gold-200 hover:bg-gold-500/20 flex items-center space-x-2"
+                    >
+                      <span>✨</span>
+                      <span>Replay Setup Tour</span>
+                    </button>
+                    <button
+                      onClick={handleLogout}
+                      className="w-full text-left px-4 py-2 text-xs text-red-400 hover:bg-red-950/40 flex items-center space-x-2 border-t border-gold-500/10 mt-1"
+                    >
+                      <span>🚪</span>
+                      <span>Logout from Planner</span>
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Mobile Bottom Quick Switcher */}
+            <div className="flex lg:hidden overflow-x-auto space-x-2 pt-2 border-t border-gold-500/20 mt-2 scrollbar-none">
+              <MobilePill active={currentView === 'dashboard'} onClick={() => navigateTo("dashboard")}>Dashboard</MobilePill>
+              <MobilePill active={currentView === 'rassams'} onClick={() => navigateTo("rassams")}>Events</MobilePill>
+              <MobilePill active={currentView === 'family' || currentView === 'family-clothes'} onClick={() => navigateTo("family")}>Family</MobilePill>
+              <MobilePill active={currentView === 'decor' || currentView === 'decor-detail'} onClick={() => navigateTo("decor")}>Decor</MobilePill>
+              <MobilePill active={currentView === 'food' || currentView === 'food-detail'} onClick={() => navigateTo("food")}>Food</MobilePill>
+              <MobilePill active={currentView === 'finance'} onClick={() => navigateTo("finance")}>Bills</MobilePill>
+              <MobilePill active={currentView === 'music'} onClick={() => navigateTo("music")}>Music</MobilePill>
+              <MobilePill active={currentView === 'gallery'} onClick={() => navigateTo("gallery")}>Photos</MobilePill>
+            </div>
+          </header>
+
+          {/* MAIN BODY ROUTE VIEWS */}
+          <main className="flex-1 max-w-7xl w-full mx-auto p-4 md:p-8">
+            {currentView === "dashboard" && (
+              <DashboardView
+                weddingData={weddingData}
+                eventsList={eventsList}
+                familyMembers={familyMembers}
+                decorData={decorData}
+                foodData={foodData}
+                navigateTo={navigateTo}
+                onEditWedding={() => setEditWeddingModal(true)}
+              />
+            )}
+
+            {currentView === "rassams" && (
+              <RassamsView
+                eventsList={eventsList}
+                setEventsList={setEventsList}
+                navigateTo={navigateTo}
+              />
+            )}
+
+            {currentView === "family" && (
+              <FamilyMembersView
+                familyMembers={familyMembers}
+                setFamilyMembers={setFamilyMembers}
+                onSelectMember={(member) => navigateTo("family-clothes", member)}
+              />
+            )}
+
+            {currentView === "family-clothes" && selectedFamilyMember && (
+              <WardrobeDetailView
+                member={selectedFamilyMember}
+                eventsList={eventsList}
+                onUpdateMember={(updatedMember) => {
+                  setFamilyMembers(familyMembers.map(m => m.id === updatedMember.id ? updatedMember : m));
+                  setSelectedFamilyMember(updatedMember);
+                }}
+                onBack={() => navigateTo("family")}
+              />
+            )}
+
+            {currentView === "decor" && (
+              <DecorOverviewView
+                eventsList={eventsList}
+                decorData={decorData}
+                setDecorData={setDecorData}
+                onSelectDecor={(eventId) => navigateTo("decor-detail", eventId)}
+                navigateTo={navigateTo}
+              />
+            )}
+
+            {currentView === "decor-detail" && selectedEventId && (
+              <DecorDetailView
+                eventId={selectedEventId}
+                eventsList={eventsList}
+                decorData={decorData}
+                setDecorData={setDecorData}
+                navigateTo={navigateTo}
+                onBack={() => navigateTo("decor")}
+              />
+            )}
+
+            {currentView === "food" && (
+              <FoodOverviewView
+                eventsList={eventsList}
+                foodData={foodData}
+                setFoodData={setFoodData}
+                onSelectFood={(eventId) => navigateTo("food-detail", eventId)}
+                navigateTo={navigateTo}
+              />
+            )}
+
+            {currentView === "food-detail" && selectedEventId && (
+              <FoodDetailView
+                eventId={selectedEventId}
+                eventsList={eventsList}
+                foodData={foodData}
+                setFoodData={setFoodData}
+                navigateTo={navigateTo}
+                onBack={() => navigateTo("food")}
+              />
+            )}
+
+            {currentView === "finance" && (
+              <FinanceView
+                weddingData={weddingData}
+                eventsList={eventsList}
+                familyMembers={familyMembers}
+                decorData={decorData}
+                foodData={foodData}
+              />
+            )}
+
+            {currentView === "music" && (
+              <MusicLoungeView
+                eventsList={eventsList}
+              />
+            )}
+
+            {currentView === "gallery" && (
+              <GalleryView
+                eventsList={eventsList}
+                galleryPhotos={galleryPhotos}
+                setGalleryPhotos={setGalleryPhotos}
+              />
+            )}
+          </main>
+
+          {/* EDIT WEDDING MASTER MODAL */}
+          {editWeddingModal && (
+            <EditWeddingModal
+              weddingData={weddingData}
+              onSave={(updated) => {
+                setWeddingData(updated);
+                setEditWeddingModal(false);
+              }}
+              onClose={() => setEditWeddingModal(false)}
+            />
+          )}
+
+          {/* Royal Footer */}
+          <footer className="glass-card border-t border-gold-500/20 text-center py-6 text-xs text-gold-300/60 mt-12">
+            <p className="font-serif">Made with reverence for unforgettable Indian Wedding celebrations ✨</p>
+            <p className="text-[10px] mt-1 text-gold-400/40">Pure Client & Local Persistence • Ready for Offline Use</p>
+          </footer>
+        </div>
+      );
+    }
+
+    // --- NAV BUTTON COMPONENT ---
+    function NavButton({ children, active, onClick }) {
+      return (
+        <button
+          onClick={onClick}
+          className={`px-3.5 py-1.5 rounded-lg transition-all duration-200 ${
+            active
+              ? "bg-gold-500 text-royal-900 font-bold shadow-md shadow-gold-500/20"
+              : "text-gold-200 hover:text-white hover:bg-royal-800/60"
+          }`}
+        >
+          {children}
+        </button>
+      );
+    }
+
+    function MobilePill({ children, active, onClick }) {
+      return (
+        <button
+          onClick={onClick}
+          className={`px-3 py-1 text-xs rounded-full whitespace-nowrap transition-all ${
+            active ? "bg-gold-500 text-royal-900 font-bold" : "bg-royal-800 text-gold-200"
+          }`}
+        >
+          {children}
+        </button>
+      );
+    }
+
+    // ==========================================
+    // 1. AUTHENTICATION VIEWS (LOGIN / REGISTER)
+    // ==========================================
+    function LoginView({ onLoginSuccess, onGoRegister }) {
+      const [emailOrUser, setEmailOrUser] = useState("aarav.shah@vivaah.com");
+      const [password, setPassword] = useState("password123");
+      const [rememberMe, setRememberMe] = useState(true);
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        const user = {
+          name: "Aarav Shah",
+          username: emailOrUser.includes("@") ? emailOrUser.split("@")[0] : emailOrUser,
+          email: emailOrUser.includes("@") ? emailOrUser : `${emailOrUser}@vivaah.com`,
+          hasCompletedTour: true
+        };
+        onLoginSuccess(user, false);
+      };
+
+      return (
+        <div className="min-h-screen flex items-center justify-center p-4 bg-radial from-royal-800 via-royal-900 to-black">
+          <div className="w-full max-w-md glass-card rounded-2xl p-8 border border-gold-500/40 shadow-2xl relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-gold-500/10 rounded-full blur-2xl pointer-events-none"></div>
+
+            <div className="text-center mb-8">
+              <span className="text-4xl">👑</span>
+              <h2 className="font-serif text-3xl font-black gold-gradient-text mt-2">Shubh Vivaah</h2>
+              <p className="text-gold-300/70 text-xs mt-1">Royal Indian Wedding Planning Portal</p>
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div>
+                <label className="block text-xs font-semibold text-gold-300 mb-1">Email or Username</label>
+                <input
+                  type="text"
+                  required
+                  value={emailOrUser}
+                  onChange={(e) => setEmailOrUser(e.target.value)}
+                  className="w-full bg-royal-900/90 border border-gold-500/30 rounded-xl px-4 py-2.5 text-sm text-gold-100 placeholder-gold-700 focus:outline-none focus:border-gold-400"
+                  placeholder="Enter email or username"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-gold-300 mb-1">Password</label>
+                <input
+                  type="password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="w-full bg-royal-900/90 border border-gold-500/30 rounded-xl px-4 py-2.5 text-sm text-gold-100 placeholder-gold-700 focus:outline-none focus:border-gold-400"
+                  placeholder="••••••••"
+                />
+              </div>
+
+              <div className="flex items-center justify-between text-xs">
+                <label className="flex items-center text-gold-300/80 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={rememberMe}
+                    onChange={(e) => setRememberMe(e.target.checked)}
+                    className="mr-2 accent-gold-500"
+                  />
+                  Remember me
+                </label>
+                <a href="#forgot" onClick={(e) => { e.preventDefault(); alert("Use sample credentials or any dummy password."); }} className="text-gold-400 hover:underline">
+                  Forgot Password?
+                </a>
+              </div>
+
+              <button
+                type="submit"
+                className="w-full py-3 bg-gradient-to-r from-gold-600 via-gold-500 to-amber-400 text-royal-900 font-serif font-bold rounded-xl shadow-lg hover:shadow-gold-500/30 hover:scale-[1.01] active:scale-[0.99] transition-all"
+              >
+                Sign In to Planner
+              </button>
+            </form>
+
+            <div className="mt-6 text-center text-xs text-gold-300/70 border-t border-gold-500/20 pt-4">
+              Don't have a wedding setup yet?{" "}
+              <button onClick={onGoRegister} className="text-gold-400 font-bold hover:underline">
+                Create New Account
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function RegisterView({ onRegisterSuccess, onGoLogin }) {
+      const [name, setName] = useState("Aarav Shah");
+      const [username, setUsername] = useState("aarav_vivaah");
+      const [email, setEmail] = useState("aarav.shah@vivaah.com");
+      const [phone, setPhone] = useState("+91 98250 12345");
+      const [password, setPassword] = useState("royalwedding123");
+      const [authMethod, setAuthMethod] = useState("email"); // 'email' or 'otp'
+      const [otpSent, setOtpSent] = useState(false);
+      const [otpVal, setOtpVal] = useState("");
+
+      const handleSendOtp = () => {
+        setOtpSent(true);
+        alert(`OTP code 7788 sent to ${authMethod === 'email' ? email : phone}`);
+      };
+
+      const handleRegister = (e) => {
+        e.preventDefault();
+        if (otpSent && otpVal !== "7788") {
+          alert("Please enter valid OTP (Use test OTP: 7788)");
+          return;
+        }
+        const newUser = {
+          name,
+          username,
+          email,
+          phone,
+          hasCompletedTour: false
+        };
+        onRegisterSuccess(newUser);
+      };
+
+      return (
+        <div className="min-h-screen flex items-center justify-center p-4 bg-radial from-royal-800 via-royal-900 to-black">
+          <div className="w-full max-w-md glass-card rounded-2xl p-8 border border-gold-500/40 shadow-2xl">
+            <div className="text-center mb-6">
+              <span className="text-4xl">🪷</span>
+              <h2 className="font-serif text-2xl font-bold gold-gradient-text mt-2">Begin Your Wedding Journey</h2>
+              <p className="text-gold-300/70 text-xs mt-1">Register for an enchanted Indian wedding experience</p>
+            </div>
+
+            {/* Auth Method Switcher */}
+            <div className="flex bg-royal-950 p-1 rounded-xl mb-4 border border-gold-500/20 text-xs">
+              <button
+                type="button"
+                onClick={() => { setAuthMethod("email"); setOtpSent(false); }}
+                className={`flex-1 py-1.5 rounded-lg transition-all ${authMethod === 'email' ? 'bg-gold-500 text-royal-900 font-bold' : 'text-gold-300'}`}
+              >
+                Password Signup
+              </button>
+              <button
+                type="button"
+                onClick={() => { setAuthMethod("otp"); setOtpSent(false); }}
+                className={`flex-1 py-1.5 rounded-lg transition-all ${authMethod === 'otp' ? 'bg-gold-500 text-royal-900 font-bold' : 'text-gold-300'}`}
+              >
+                Mobile/Email OTP
+              </button>
+            </div>
+
+            <form onSubmit={handleRegister} className="space-y-3">
+              <div>
+                <label className="block text-xs font-semibold text-gold-300 mb-1">Full Name</label>
+                <input
+                  type="text"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className="w-full bg-royal-900/90 border border-gold-500/30 rounded-xl px-4 py-2 text-sm text-gold-100 focus:outline-none focus:border-gold-400"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-gold-300 mb-1">Username</label>
+                <input
+                  type="text"
+                  required
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  className="w-full bg-royal-900/90 border border-gold-500/30 rounded-xl px-4 py-2 text-sm text-gold-100 focus:outline-none focus:border-gold-400"
+                />
+              </div>
+
+              {authMethod === "email" ? (
+                <>
+                  <div>
+                    <label className="block text-xs font-semibold text-gold-300 mb-1">Email Address</label>
+                    <input
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      className="w-full bg-royal-900/90 border border-gold-500/30 rounded-xl px-4 py-2 text-sm text-gold-100 focus:outline-none focus:border-gold-400"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-gold-300 mb-1">Create Password</label>
+                    <input
+                      type="password"
+                      required
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      className="w-full bg-royal-900/90 border border-gold-500/30 rounded-xl px-4 py-2 text-sm text-gold-100 focus:outline-none focus:border-gold-400"
+                    />
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div>
+                    <label className="block text-xs font-semibold text-gold-300 mb-1">Mobile Number / Email</label>
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        required
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        className="flex-1 bg-royal-900/90 border border-gold-500/30 rounded-xl px-4 py-2 text-sm text-gold-100 focus:outline-none focus:border-gold-400"
+                      />
+                      <button
+                        type="button"
+                        onClick={handleSendOtp}
+                        className="px-3 py-2 bg-royal-700 hover:bg-royal-600 border border-gold-500 text-xs text-gold-200 rounded-xl"
+                      >
+                        {otpSent ? "Resend" : "Send OTP"}
+                      </button>
+                    </div>
+                  </div>
+                  {otpSent && (
+                    <div>
+                      <label className="block text-xs font-semibold text-gold-300 mb-1">Enter OTP (Sample: 7788)</label>
+                      <input
+                        type="text"
+                        required
+                        placeholder="7788"
+                        value={otpVal}
+                        onChange={(e) => setOtpVal(e.target.value)}
+                        className="w-full bg-royal-900/90 border border-gold-500/30 rounded-xl px-4 py-2 text-sm text-gold-100 focus:outline-none focus:border-gold-400 tracking-widest text-center"
+                      />
+                    </div>
+                  )}
+                </>
+              )}
+
+              <button
+                type="submit"
+                className="w-full mt-2 py-3 bg-gradient-to-r from-gold-600 via-gold-500 to-amber-400 text-royal-900 font-serif font-bold rounded-xl shadow-lg hover:shadow-gold-500/30 transition-all"
+              >
+                Register & Start Setup Tour
+              </button>
+            </form>
+
+            <div className="mt-4 text-center text-xs text-gold-300/70 border-t border-gold-500/20 pt-3">
+              Already have an account?{" "}
+              <button onClick={onGoLogin} className="text-gold-400 font-bold hover:underline">
+                Login here
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // ==========================================
+    // 2. ONBOARDING & SETUP TOUR (First-Time User)
+    // ==========================================
+    function OnboardingTour({ weddingData, onComplete, onSkip }) {
+      const [step, setStep] = useState(0);
+      const [groom, setGroom] = useState(weddingData.groomName || "Aarav Shah");
+      const [bride, setBride] = useState(weddingData.brideName || "Ananya Patel");
+      const [date, setDate] = useState(weddingData.weddingDate || "2025-11-24");
+      const [culture, setCulture] = useState(weddingData.culture || "gujarati");
+
+      const tourSlides = [
+        {
+          title: "Welcome to Shubh Vivaah",
+          subtitle: "Your complete luxury Indian wedding ecosystem",
+          description: "Effortlessly manage your Rassams, custom family wardrobes, floral decors, gourmet multi-course menus, budgets, and royal music.",
+          icon: "👑"
+        },
+        {
+          title: "Customized Cultural Rassams",
+          subtitle: "Pre-configured for Gujarati, Punjabi, Marathi & South Indian weddings",
+          description: "From Kankotri Lekhan & Ganesh Sthapana to Haldi, Garba/Sangeet, Jaan Agman, and Reception, customize each event with dedicated venues and live timers.",
+          icon: "🪷"
+        },
+        {
+          title: "Family Wardrobe & Decor Planner",
+          subtitle: "Track what every family member wears for every event",
+          description: "Attach shopping receipts, tailor contacts, fabric photos, and connect decor themes with live food catering menus seamlessly.",
+          icon: "✨"
+        }
+      ];
+
+      const handleFinish = (e) => {
+        e.preventDefault();
+        onComplete({
+          ...weddingData,
+          groomName: groom,
+          brideName: bride,
+          weddingDate: date,
+          culture: culture
+        }, culture);
+      };
+
+      return (
+        <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-royal-950 via-royal-900 to-black">
+          <div className="w-full max-w-2xl glass-card rounded-3xl p-8 border border-gold-500/50 shadow-2xl relative">
+            {/* Step Counter */}
+            <div className="flex items-center justify-between border-b border-gold-500/20 pb-4 mb-6">
+              <span className="text-xs uppercase tracking-widest text-gold-400 font-serif">
+                {step < 3 ? `Step ${step + 1} of 4: Introduction Tour` : "Final Setup: Wedding Essentials"}
+              </span>
+              <button onClick={onSkip} className="text-xs text-gold-300/60 hover:text-gold-200 underline">
+                Skip to Setup
+              </button>
+            </div>
+
+            {step < 3 ? (
+              <div className="text-center py-6 space-y-4">
+                <div className="w-20 h-20 mx-auto rounded-full bg-gold-500/20 border border-gold-500/40 flex items-center justify-center text-4xl shadow-inner">
+                  {tourSlides[step].icon}
+                </div>
+                <h3 className="font-serif text-2xl font-bold gold-gradient-text">{tourSlides[step].title}</h3>
+                <p className="text-gold-300 font-medium text-sm">{tourSlides[step].subtitle}</p>
+                <p className="text-gold-200/70 text-xs max-w-lg mx-auto leading-relaxed">{tourSlides[step].description}</p>
+
+                <div className="flex items-center justify-center space-x-2 pt-4">
+                  {[0, 1, 2].map((idx) => (
+                    <div
+                      key={idx}
+                      className={`h-2 rounded-full transition-all ${idx === step ? 'w-8 bg-gold-400' : 'w-2 bg-royal-800'}`}
+                    />
+                  ))}
+                </div>
+
+                <div className="flex items-center justify-between pt-6">
+                  <button
+                    disabled={step === 0}
+                    onClick={() => setStep(step - 1)}
+                    className="px-5 py-2 rounded-xl bg-royal-800 text-xs text-gold-300 disabled:opacity-30"
+                  >
+                    Previous
+                  </button>
+                  <button
+                    onClick={() => setStep(step + 1)}
+                    className="px-6 py-2 rounded-xl bg-gradient-to-r from-gold-600 to-gold-400 text-royal-900 font-bold text-xs shadow-md"
+                  >
+                    {step === 2 ? "Configure Wedding" : "Next Slide →"}
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleFinish} className="space-y-4">
+                <div className="text-center mb-4">
+                  <h3 className="font-serif text-xl font-bold text-gold-300">Set Up Your Sacred Celebration</h3>
+                  <p className="text-xs text-gold-200/60">Customize traditions and core wedding details</p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-semibold text-gold-300 mb-1">Groom's Name</label>
+                    <input
+                      type="text"
+                      required
+                      value={groom}
+                      onChange={(e) => setGroom(e.target.value)}
+                      className="w-full bg-royal-900/90 border border-gold-500/30 rounded-xl px-4 py-2 text-sm text-gold-100 focus:outline-none focus:border-gold-400"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-gold-300 mb-1">Bride's Name</label>
+                    <input
+                      type="text"
+                      required
+                      value={bride}
+                      onChange={(e) => setBride(e.target.value)}
+                      className="w-full bg-royal-900/90 border border-gold-500/30 rounded-xl px-4 py-2 text-sm text-gold-100 focus:outline-none focus:border-gold-400"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-semibold text-gold-300 mb-1">Wedding Date</label>
+                    <input
+                      type="date"
+                      required
+                      value={date}
+                      onChange={(e) => setDate(e.target.value)}
+                      className="w-full bg-royal-900/90 border border-gold-500/30 rounded-xl px-4 py-2 text-sm text-gold-100 focus:outline-none focus:border-gold-400"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-gold-300 mb-1">Tradition / Culture Template</label>
+                    <select
+                      value={culture}
+                      onChange={(e) => setCulture(e.target.value)}
+                      className="w-full bg-royal-900/90 border border-gold-500/30 rounded-xl px-4 py-2 text-sm text-gold-100 focus:outline-none focus:border-gold-400"
+                    >
+                      <option value="gujarati">Gujarati Wedding (Garba, Mameru, Mandap)</option>
+                      <option value="punjabi">Punjabi Wedding (Roka, Chooda, Anand Karaj)</option>
+                      <option value="marathi">Marathi Wedding (Sakharpuda, Lagna Muhurat)</option>
+                      <option value="south_indian">South Indian Wedding (Vratham, Muhurtham)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="pt-4 flex justify-between items-center">
+                  <button
+                    type="button"
+                    onClick={() => setStep(2)}
+                    className="px-4 py-2 rounded-xl bg-royal-800 text-xs text-gold-300"
+                  >
+                    ← Back to Tour
+                  </button>
+
+                  <button
+                    type="submit"
+                    className="px-8 py-2.5 rounded-xl bg-gradient-to-r from-gold-600 via-gold-500 to-amber-400 text-royal-900 font-serif font-bold text-sm shadow-xl hover:scale-105 transition-all"
+                  >
+                    Save & Open Dashboard ✨
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    // ==========================================
+    // 3. MAIN DASHBOARD VIEW
+    // ==========================================
+    function DashboardView({ weddingData, eventsList, familyMembers, decorData, foodData, navigateTo, onEditWedding }) {
+      const countdown = useCountdown(weddingData.weddingDate);
+
+      // Financial quick calc
+      const totalDecor = Object.values(decorData).reduce((acc, d) => acc + (Number(d.billAmount) || 0), 0);
+      const totalFood = Object.values(foodData).reduce((acc, f) => acc + (Number(f.billAmount) || 0), 0);
+      let totalWardrobe = 0;
+      familyMembers.forEach(m => {
+        if (m.wardrobes) {
+          Object.values(m.wardrobes).forEach(w => {
+            totalWardrobe += Number(w.price) || 0;
+          });
+        }
+      });
+      const grandTotalExp = totalDecor + totalFood + totalWardrobe;
+
+      return (
+        <div className="space-y-8">
+          {/* Royal Hero Banner & Countdown */}
+          <div className="relative rounded-3xl overflow-hidden glass-card border border-gold-500/40 p-6 md:p-12 shadow-2xl">
+            <div
+              className="absolute inset-0 bg-cover bg-center opacity-20 filter saturate-150"
+              style={{ backgroundImage: `url(${weddingData.coverImage})` }}
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-royal-900 via-royal-900/80 to-transparent"></div>
+
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-7 space-y-4">
+                <div className="inline-flex items-center space-x-2 bg-gold-500/20 border border-gold-500/50 px-3 py-1 rounded-full text-xs text-gold-300 font-serif">
+                  <span>🌺 Traditional {weddingData.culture.toUpperCase()} Celebration</span>
+                </div>
+                <h1 className="font-serif text-3xl md:text-5xl font-bold tracking-tight text-white">
+                  {weddingData.groomName} <span className="font-script text-4xl md:text-6xl text-gold-400 font-normal">&</span> {weddingData.brideName}
+                </h1>
+                <p className="text-gold-200/80 text-sm md:text-base">
+                  Sacred Wedding Date: <strong className="text-gold-300 font-serif">{new Date(weddingData.weddingDate).toDateString()}</strong>
+                </p>
+                <div className="pt-2 flex flex-wrap gap-3">
+                  <button
+                    onClick={() => navigateTo("rassams")}
+                    className="px-5 py-2.5 bg-gradient-to-r from-gold-600 via-gold-500 to-amber-400 text-royal-900 font-serif font-bold text-xs rounded-xl shadow-lg hover:scale-105 transition-all"
+                  >
+                    View All {eventsList.length} Rassams
+                  </button>
+                  <button
+                    onClick={onEditWedding}
+                    className="px-5 py-2.5 bg-royal-800/80 hover:bg-royal-700 border border-gold-500/40 text-gold-200 font-serif text-xs rounded-xl transition-all"
+                  >
+                    Edit Wedding Profile
+                  </button>
+                </div>
+              </div>
+
+              {/* Grand Live Countdown Clock */}
+              <div className="lg:col-span-5 bg-black/40 backdrop-blur-md p-6 rounded-2xl border border-gold-500/30 text-center space-y-3">
+                <p className="font-serif text-xs uppercase tracking-widest text-gold-300">Days Remaining to Wedding Day</p>
+                <div className="grid grid-cols-4 gap-2 text-gold-100">
+                  <div className="bg-royal-950/80 p-2.5 rounded-xl border border-gold-500/20">
+                    <span className="font-serif text-2xl md:text-3xl font-black gold-gradient-text">{countdown.days}</span>
+                    <span className="block text-[10px] text-gold-400 uppercase">Days</span>
+                  </div>
+                  <div className="bg-royal-950/80 p-2.5 rounded-xl border border-gold-500/20">
+                    <span className="font-serif text-2xl md:text-3xl font-black gold-gradient-text">{countdown.hours}</span>
+                    <span className="block text-[10px] text-gold-400 uppercase">Hours</span>
+                  </div>
+                  <div className="bg-royal-950/80 p-2.5 rounded-xl border border-gold-500/20">
+                    <span className="font-serif text-2xl md:text-3xl font-black gold-gradient-text">{countdown.minutes}</span>
+                    <span className="block text-[10px] text-gold-400 uppercase">Mins</span>
+                  </div>
+                  <div className="bg-royal-950/80 p-2.5 rounded-xl border border-gold-500/20">
+                    <span className="font-serif text-2xl md:text-3xl font-black gold-gradient-text">{countdown.seconds}</span>
+                    <span className="block text-[10px] text-gold-400 uppercase">Secs</span>
+                  </div>
+                </div>
+                <p className="text-[11px] text-gold-300/60 font-light">May every auspicious moment bring abundant joy</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Quick Metrics Bar */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <MetricCard
+              label="Total Rassams"
+              value={eventsList.length}
+              subtext="Fully scheduled"
+              icon="🪔"
+              onClick={() => navigateTo("rassams")}
+            />
+            <MetricCard
+              label="Family Wardrobes"
+              value={familyMembers.length}
+              subtext="Members configured"
+              icon="👘"
+              onClick={() => navigateTo("family")}
+            />
+            <MetricCard
+              label="Expenses Tracked"
+              value={formatINR(grandTotalExp)}
+              subtext={`Budget: ${formatINR(weddingData.totalBudget)}`}
+              icon="💰"
+              onClick={() => navigateTo("finance")}
+            />
+            <MetricCard
+              label="Music Lounge"
+              value="6 Tracks"
+              subtext="Event-synced audio"
+              icon="🎵"
+              onClick={() => navigateTo("music")}
+            />
+          </div>
+
+          {/* Core Feature Hub Grid */}
+          <div>
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="font-serif text-xl font-bold text-white flex items-center space-x-2">
+                <span>🏰</span>
+                <span>Wedding Management Modules</span>
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <HubCard
+                title="Rassams & Events"
+                desc="Manage timings, venues, photos, and dedicated countdowns for each ceremony."
+                img="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80"
+                badge={`${eventsList.length} Events`}
+                onClick={() => navigateTo("rassams")}
+              />
+              <HubCard
+                title="Family Members & Clothes"
+                desc="Organize family outfits, bills, shop contacts, and tailor notes for every rassam."
+                img="https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?auto=format&fit=crop&w=600&q=80"
+                badge={`${familyMembers.length} Members`}
+                onClick={() => navigateTo("family")}
+              />
+              <HubCard
+                title="Royal Decor & Stage Ambience"
+                desc="Moodboards, vendor contacts, stage setups, and floral arrangements linked to menus."
+                img="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80"
+                badge="Floral & Lighting"
+                onClick={() => navigateTo("decor")}
+              />
+              <HubCard
+                title="Gourmet Food & Catering"
+                desc="Event-specific cuisine menus, live food stations, sweets, caterer details, and billing."
+                img="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=600&q=80"
+                badge="Multi-Cuisine"
+                onClick={() => navigateTo("food")}
+              />
+              <HubCard
+                title="Financial & Expense Vault"
+                desc="Auto-calculated total spending breakdown across clothing, decor, food and extras."
+                img="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80"
+                badge="Real-time Budget"
+                onClick={() => navigateTo("finance")}
+              />
+              <HubCard
+                title="Aura Music Lounge"
+                desc="Event-synced background themes, local audio player, Spotify/YouTube live playlists."
+                img="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80"
+                badge="Music Player"
+                onClick={() => navigateTo("music")}
+              />
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function MetricCard({ label, value, subtext, icon, onClick }) {
+      return (
+        <div
+          onClick={onClick}
+          className="glass-card rounded-2xl p-4 border border-gold-500/30 cursor-pointer hover:scale-[1.02] transition-all"
+        >
+          <div className="flex items-center justify-between">
+            <span className="text-2xl">{icon}</span>
+            <span className="text-gold-400 text-xs">→</span>
+          </div>
+          <h4 className="font-serif text-lg md:text-xl font-bold text-white mt-2 truncate">{value}</h4>
+          <p className="text-xs text-gold-300 font-medium">{label}</p>
+          <p className="text-[10px] text-gold-400/60 mt-0.5 truncate">{subtext}</p>
+        </div>
+      );
+    }
+
+    function HubCard({ title, desc, img, badge, onClick }) {
+      return (
+        <div
+          onClick={onClick}
+          className="group glass-card rounded-2xl overflow-hidden border border-gold-500/30 cursor-pointer hover:border-gold-400 transition-all duration-300 flex flex-col justify-between"
+        >
+          <div className="relative h-44 overflow-hidden">
+            <img
+              src={img}
+              alt={title}
+              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-royal-950 via-transparent to-black/30"></div>
+            <span className="absolute top-3 right-3 bg-royal-950/90 border border-gold-500/40 text-gold-300 text-[11px] px-2.5 py-0.5 rounded-full font-serif">
+              {badge}
+            </span>
+          </div>
+          <div className="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 className="font-serif text-lg font-bold text-white group-hover:text-gold-300 transition-colors">
+                {title}
+              </h3>
+              <p className="text-xs text-gold-200/70 mt-1 line-clamp-2 leading-relaxed">{desc}</p>
+            </div>
+            <div className="pt-4 flex items-center text-xs font-semibold text-gold-400 group-hover:translate-x-1 transition-transform">
+              <span>Enter Workspace</span>
+              <span className="ml-1">→</span>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // ==========================================
+    // 4. RASSAMS / EVENTS VIEW (`/wedding/rassams`)
+    // ==========================================
+    function RassamsView({ eventsList, setEventsList, navigateTo }) {
+      const [showAddModal, setShowAddModal] = useState(false);
+      const [editingEvent, setEditingEvent] = useState(null);
+
+      const handleDeleteEvent = (id) => {
+        if (confirm("Are you sure you want to delete this rassam?")) {
+          setEventsList(eventsList.filter(e => e.id !== id));
+        }
+      };
+
+      return (
+        <div className="space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gold-500/30 pb-4">
+            <div>
+              <span className="text-xs font-serif uppercase tracking-widest text-gold-400">Sacred Ceremonies</span>
+              <h2 className="font-serif text-2xl md:text-3xl font-bold gold-gradient-text">Wedding Rassams & Events</h2>
+              <p className="text-xs text-gold-200/70">Complete schedule with live individual countdowns & venues</p>
+            </div>
+            <button
+              onClick={() => { setEditingEvent(null); setShowAddModal(true); }}
+              className="px-5 py-2.5 bg-gradient-to-r from-gold-600 to-gold-400 text-royal-900 font-serif font-bold text-xs rounded-xl shadow-lg hover:scale-105 transition-all self-start sm:self-auto"
+            >
+              + Add New Rassam
+            </button>
+          </div>
+
+          {/* Cards Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {eventsList.map((evt) => (
+              <RassamCard
+                key={evt.id}
+                event={evt}
+                onEdit={() => { setEditingEvent(evt); setShowAddModal(true); }}
+                onDelete={() => handleDeleteEvent(evt.id)}
+                navigateTo={navigateTo}
+              />
+            ))}
+          </div>
+
+          {showAddModal && (
+            <RassamModal
+              event={editingEvent}
+              onSave={(saved) => {
+                if (editingEvent) {
+                  setEventsList(eventsList.map(e => e.id === saved.id ? saved : e));
+                } else {
+                  setEventsList([...eventsList, { ...saved, id: `evt-${Date.now()}` }]);
+                }
+                setShowAddModal(false);
+              }}
+              onClose={() => setShowAddModal(false)}
+            />
+          )}
+        </div>
+      );
+    }
+
+    function RassamCard({ event, onEdit, onDelete, navigateTo }) {
+      const countdown = useCountdown(event.date);
+
+      return (
+        <div className="glass-card rounded-2xl overflow-hidden border border-gold-500/30 flex flex-col justify-between hover:border-gold-400 transition-all duration-300">
+          <div className="relative h-44 overflow-hidden">
+            <img
+              src={event.photo || "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80"}
+              alt={event.name}
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-royal-950 via-royal-950/40 to-transparent"></div>
+            <div className="absolute top-2 right-2 flex space-x-1">
+              <button
+                onClick={onEdit}
+                className="w-7 h-7 bg-royal-900/90 hover:bg-gold-500 hover:text-royal-900 border border-gold-500/40 rounded-full flex items-center justify-center text-xs transition-colors"
+                title="Edit Rassam"
+              >
+                ✏️
+              </button>
+              <button
+                onClick={onDelete}
+                className="w-7 h-7 bg-royal-900/90 hover:bg-red-600 hover:text-white border border-gold-500/40 rounded-full flex items-center justify-center text-xs transition-colors"
+                title="Delete Rassam"
+              >
+                🗑️
+              </button>
+            </div>
+            <div className="absolute bottom-2 left-3 right-3">
+              <h3 className="font-serif text-lg font-bold text-white truncate">{event.name}</h3>
+              <p className="text-xs text-gold-300 font-medium">{event.date ? new Date(event.date).toDateString() : "Date TBD"} • {event.time || "Time TBD"}</p>
+            </div>
+          </div>
+
+          <div className="p-4 space-y-3 flex-1 flex flex-col justify-between">
+            <div className="space-y-1.5 text-xs">
+              <div className="flex items-start space-x-1.5 text-gold-200">
+                <span>📍</span>
+                <span className="font-medium text-gold-100 line-clamp-1">{event.venue || "Venue not assigned yet"}</span>
+              </div>
+              {event.notes && (
+                <p className="text-gold-300/70 text-[11px] line-clamp-2 italic">"{event.notes}"</p>
+              )}
+            </div>
+
+            {/* Individual Event Countdown */}
+            <div className="bg-royal-950/80 rounded-xl p-2 border border-gold-500/20 text-center">
+              <p className="text-[10px] text-gold-400/80 uppercase tracking-wider font-semibold">Event Countdown</p>
+              <p className="font-serif text-sm font-bold gold-gradient-text">
+                {countdown.isPast ? "Celebration Completed 🎉" : `${countdown.days}d ${countdown.hours}h ${countdown.minutes}m left`}
+              </p>
+            </div>
+
+            {/* Direct Quick Links to Decor & Food for this event */}
+            <div className="grid grid-cols-2 gap-2 pt-2 border-t border-gold-500/10">
+              <button
+                onClick={() => navigateTo("decor-detail", event.id)}
+                className="py-1.5 px-2 bg-royal-800/80 hover:bg-royal-700 text-gold-200 text-[11px] rounded-lg border border-gold-500/20 text-center"
+              >
+                🌸 Decor Mood
+              </button>
+              <button
+                onClick={() => navigateTo("food-detail", event.id)}
+                className="py-1.5 px-2 bg-royal-800/80 hover:bg-royal-700 text-gold-200 text-[11px] rounded-lg border border-gold-500/20 text-center"
+              >
+                🍲 Food Menu
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function RassamModal({ event, onSave, onClose }) {
+  const [name, setName] = useState(event?.name || "");
+  const [date, setDate] = useState(event?.date || "");
+  const [time, setTime] = useState(event?.time || "");
+  const [venue, setVenue] = useState(event?.venue || "");
+  const [photo, setPhoto] = useState(event?.photo || "");
+  const [notes, setNotes] = useState(event?.notes || "");
+  const [isProcessing, setIsProcessing] = useState(false);
+
+  const handleImageUpload = async (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setIsProcessing(true);
+      try {
+        const compressed = await compressAndReadImage(file, 900, 0.75);
+        setPhoto(compressed);
+      } catch (err) {
+        alert("Error loading image from your PC. Try another image.");
+      } finally {
+        setIsProcessing(false);
+      }
+    }
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    onSave({
+      id: event?.id || `evt-${Date.now()}`,
+      name,
+      date,
+      time,
+      venue,
+      photo: photo || "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80",
+      notes
+    });
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div className="w-full max-w-lg glass-card rounded-2xl p-6 border border-gold-500/50 shadow-2xl max-h-[90vh] overflow-y-auto">
+        <div className="flex justify-between items-center border-b border-gold-500/20 pb-3 mb-4">
+          <h3 className="font-serif text-lg font-bold text-gold-300">
+            {event ? "Edit Rassam Details" : "Add Sacred Wedding Event"}
+          </h3>
+          <button onClick={onClose} className="text-gold-400 hover:text-white text-lg">✕</button>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="block text-xs font-semibold text-gold-300 mb-1">Rassam / Ceremony Name</label>
+            <input
+              type="text"
+              required
+              placeholder="e.g., Haldi, Mandap Muhurat, Sangeet"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              className="w-full bg-royal-900/90 border border-gold-500/30 rounded-xl px-4 py-2 text-sm text-gold-100 focus:outline-none focus:border-gold-400"
+            />
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs font-semibold text-gold-300 mb-1">Date</label>
+              <input
+                type="date"
+                required
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
+                className="w-full bg-royal-900/90 border border-gold-500/30 rounded-xl px-4 py-2 text-sm text-gold-100 focus:outline-none focus:border-gold-400"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-gold-300 mb-1">Approx Timing</label>
+              <input
+                type="text"
+                placeholder="e.g. 05:00 PM Onwards"
+                value={time}
+                onChange={(e) => setTime(e.target.value)}
+                className="w-full bg-royal-900/90 border border-gold-500/30 rounded-xl px-4 py-2 text-sm text-gold-100 focus:outline-none focus:border-gold-400"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-gold-300 mb-1">Venue Address / Hall Name</label>
+            <input
+              type="text"
+              placeholder="e.g. Royal Palace Courtyard, Ahmedabad"
+              value={venue}
+              onChange={(e) => setVenue(e.target.value)}
+              className="w-full bg-royal-900/90 border border-gold-500/30 rounded-xl px-4 py-2 text-sm text-gold-100 focus:outline-none focus:border-gold-400"
+            />
+          </div>
+
+          {/* Photo Section with Live Preview */}
+          <div>
+            <label className="block text-xs font-semibold text-gold-300 mb-1">Event Photo</label>
+            {photo && (
+              <div className="mb-2 w-full h-32 rounded-xl overflow-hidden border border-gold-500/40 relative">
+                <img src={photo} className="w-full h-full object-cover" />
+                <button
+                  type="button"
+                  onClick={() => setPhoto("")}
+                  className="absolute top-2 right-2 bg-red-600/90 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs"
+                >
+                  ✕
+                </button>
+              </div>
+            )}
+            <input
+              type="file"
+              accept="image/*"
+              onChange={handleImageUpload}
+              className="w-full text-xs text-gold-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-gold-500 file:text-royal-900 hover:file:bg-gold-400 cursor-pointer"
+            />
+            {isProcessing && <p className="text-[10px] text-gold-400 mt-1">Compressing image...</p>}
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-gold-300 mb-1">Tradition Notes & Ritual Instructions</label>
+            <textarea
+              rows="3"
+              placeholder="e.g. Traditional attire color code, samagri requirements, etc."
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+              className="w-full bg-royal-900/90 border border-gold-500/30 rounded-xl px-4 py-2 text-sm text-gold-100 focus:outline-none focus:border-gold-400"
+            />
+          </div>
+
+          <div className="flex justify-end space-x-3 pt-3 border-t border-gold-500/20">
+            <button type="button" onClick={onClose} className="px-4 py-2 bg-royal-800 text-gold-300 text-xs rounded-xl">
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={isProcessing}
+              className="px-6 py-2 bg-gradient-to-r from-gold-600 to-gold-400 text-royal-900 font-bold font-serif text-xs rounded-xl hover:scale-105 transition-transform"
+            >
+              {isProcessing ? "Processing..." : "Save Rassam"}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
+
+    // ==========================================
+    // 5. FAMILY MEMBERS & WARDROBE PLANNER
+    // ==========================================
+    function FamilyMembersView({ familyMembers, setFamilyMembers, onSelectMember }) {
+      const [showAddMember, setShowAddMember] = useState(false);
+      const [name, setName] = useState("");
+      const [relation, setRelation] = useState("Father of Groom");
+      const [photo, setPhoto] = useState("");
+
+      const handleAddMember = (e) => {
+        e.preventDefault();
+        const newMem = {
+          id: `m-${Date.now()}`,
+          name,
+          relation,
+          photo: photo || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
+          wardrobes: {}
+        };
+        setFamilyMembers([...familyMembers, newMem]);
+        setName("");
+        setPhoto("");
+        setShowAddMember(false);
+      };
+
+      const handleImageUpload = (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onloadend = () => setPhoto(reader.result);
+          reader.readAsDataURL(file);
+        }
+      };
+
+      return (
+        <div className="space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gold-500/30 pb-4">
+            <div>
+              <span className="text-xs font-serif uppercase tracking-widest text-gold-400">Wardrobe Planning</span>
+              <h2 className="font-serif text-2xl md:text-3xl font-bold gold-gradient-text">Family Members & Attires</h2>
+              <p className="text-xs text-gold-200/70">Click on any member to plan garments, bills, tailor contacts, and photos for every ceremony</p>
+            </div>
+            <button
+              onClick={() => setShowAddMember(true)}
+              className="px-5 py-2.5 bg-gradient-to-r from-gold-600 to-gold-400 text-royal-900 font-serif font-bold text-xs rounded-xl shadow-lg hover:scale-105 transition-all self-start sm:self-auto"
+            >
+              + Add Family Member
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            {familyMembers.map((member) => {
+              const outfitsPlanned = member.wardrobes ? Object.keys(member.wardrobes).length : 0;
+              return (
+                <div
+                  key={member.id}
+                  onClick={() => onSelectMember(member)}
+                  className="glass-card rounded-2xl p-5 border border-gold-500/30 hover:border-gold-400 cursor-pointer transition-all duration-300 flex flex-col items-center text-center group"
+                >
+                  <div className="w-24 h-24 rounded-full overflow-hidden border-2 border-gold-400 p-0.5 mb-3 shadow-lg group-hover:scale-105 transition-transform">
+                    <img src={member.photo} alt={member.name} className="w-full h-full object-cover rounded-full" />
+                  </div>
+                  <h3 className="font-serif text-lg font-bold text-white group-hover:text-gold-300 transition-colors">{member.name}</h3>
+                  <p className="text-xs text-gold-400 font-medium">{member.relation}</p>
+                  <div className="mt-3 bg-royal-950/80 px-3 py-1 rounded-full border border-gold-500/20 text-[11px] text-gold-200">
+                    👗 {outfitsPlanned} Outfits Planned
+                  </div>
+                  <span className="mt-4 text-xs text-gold-400 font-semibold flex items-center">
+                    Manage Wardrobe →
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+
+          {showAddMember && (
+            <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+              <div className="w-full max-w-md glass-card rounded-2xl p-6 border border-gold-500/50 shadow-2xl">
+                <div className="flex justify-between items-center border-b border-gold-500/20 pb-3 mb-4">
+                  <h3 className="font-serif text-lg font-bold text-gold-300">Add Family Member</h3>
+                  <button onClick={() => setShowAddMember(false)} className="text-gold-400 hover:text-white">✕</button>
+                </div>
+                <form onSubmit={handleAddMember} className="space-y-4">
+                  <div>
+                    <label className="block text-xs font-semibold text-gold-300 mb-1">Full Name</label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="e.g. Hitesh Patel"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      className="w-full bg-royal-900/90 border border-gold-500/30 rounded-xl px-4 py-2 text-sm text-gold-100 focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-gold-300 mb-1">Relation to Groom / Bride</label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="e.g. Sister of Groom, Maternal Uncle (Mama), etc."
+                      value={relation}
+                      onChange={(e) => setRelation(e.target.value)}
+                      className="w-full bg-royal-900/90 border border-gold-500/30 rounded-xl px-4 py-2 text-sm text-gold-100 focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-gold-300 mb-1">Avatar Photo</label>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleImageUpload}
+                      className="text-xs text-gold-300 file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-gold-500 file:text-royal-900"
+                    />
+                  </div>
+                  <div className="flex justify-end space-x-3 pt-3">
+                    <button type="button" onClick={() => setShowAddMember(false)} className="px-4 py-2 bg-royal-800 text-gold-300 text-xs rounded-xl">Cancel</button>
+                    <button type="submit" className="px-6 py-2 bg-gradient-to-r from-gold-600 to-gold-400 text-royal-900 font-bold font-serif text-xs rounded-xl">Save Member</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    // Wardrobe Detail Planner per Family Member & Rassam
+    function WardrobeDetailView({ member, eventsList, onUpdateMember, onBack }) {
+      const [activeEventTab, setActiveEventTab] = useState(eventsList[0]?.id || "");
+      const currentWardrobe = member.wardrobes?.[activeEventTab] || {
+        itemTitle: "",
+        garmentType: "",
+        price: 0,
+        purchasedOn: "",
+        purchasedFrom: "",
+        contact: "",
+        billReceipt: "",
+        notes: "",
+        photos: []
+      };
+
+      const [formData, setFormData] = useState(currentWardrobe);
+
+      useEffect(() => {
+        setFormData(member.wardrobes?.[activeEventTab] || {
+          itemTitle: "",
+          garmentType: "",
+          price: "",
+          purchasedOn: "",
+          purchasedFrom: "",
+          contact: "",
+          billReceipt: "",
+          notes: "",
+          photos: []
+        });
+      }, [activeEventTab, member]);
+
+      const handleSaveWardrobe = (e) => {
+        e.preventDefault();
+        const updated = {
+          ...member,
+          wardrobes: {
+            ...(member.wardrobes || {}),
+            [activeEventTab]: formData
+          }
+        };
+        onUpdateMember(updated);
+        alert("Wardrobe and outfit details saved successfully!");
+      };
+
+    //   const handleAddPhoto = (e) => {
+    //     const file = e.target.files[0];
+    //     if (file) {
+    //       const reader = new FileReader();
+    //       reader.onloadend = () => {
+    //         setFormData(prev => ({
+    //           ...prev,
+    //           photos: [...(prev.photos || []), reader.result]
+    //         }));
+    //       };
+    //       reader.readAsDataURL(file);
+    //     }
+    //   };
+    const handleAddPhoto = async (e) => {
+  const file = e.target.files[0];
+  if (file) {
+    const compressed = await compressAndReadImage(file, 800, 0.7);
+    setFormData(prev => ({
+      ...prev,
+      photos: [...(prev.photos || []), compressed]
+    }));
+  }
+};
+
+      return (
+        <div className="space-y-6">
+          <div className="flex items-center justify-between border-b border-gold-500/30 pb-4">
+            <button onClick={onBack} className="text-xs text-gold-400 hover:text-white flex items-center space-x-1">
+              <span>← Back to Family Roster</span>
+            </button>
+            <div className="text-right">
+              <h2 className="font-serif text-xl font-bold text-white">{member.name}'s Wardrobe</h2>
+              <p className="text-xs text-gold-300/70">{member.relation}</p>
+            </div>
+          </div>
+
+          {/* Rassam Switcher Tabs */}
+          <div className="flex overflow-x-auto space-x-2 pb-2 scrollbar-none">
+            {eventsList.map((evt) => {
+              const hasOutfit = member.wardrobes?.[evt.id]?.itemTitle;
+              return (
+                <button
+                  key={evt.id}
+                  onClick={() => setActiveEventTab(evt.id)}
+                  className={`px-4 py-2 rounded-xl text-xs font-serif whitespace-nowrap transition-all flex items-center space-x-2 ${
+                    activeEventTab === evt.id
+                      ? "bg-gold-500 text-royal-900 font-bold shadow-lg"
+                      : "glass-card text-gold-200 hover:bg-royal-800"
+                  }`}
+                >
+                  <span>{evt.name}</span>
+                  {hasOutfit && <span className="w-2 h-2 rounded-full bg-emerald-400"></span>}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Detailed Wardrobe Form */}
+          <div className="glass-card rounded-2xl p-6 border border-gold-500/40">
+            <form onSubmit={handleSaveWardrobe} className="space-y-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold text-gold-300 mb-1">Outfit Title / Style Name</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Royal Maroon Velvet Sherwani / Bandhani Chaniya Choli"
+                    value={formData.itemTitle || ""}
+                    onChange={(e) => setFormData({ ...formData, itemTitle: e.target.value })}
+                    className="w-full bg-royal-900/90 border border-gold-500/30 rounded-xl px-4 py-2 text-sm text-gold-100 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-gold-300 mb-1">Garment Components</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Kurta, Pajama, Dupatta, Stole, Pagdi & Brooch"
+                    value={formData.garmentType || ""}
+                    onChange={(e) => setFormData({ ...formData, garmentType: e.target.value })}
+                    className="w-full bg-royal-900/90 border border-gold-500/30 rounded-xl px-4 py-2 text-sm text-gold-100 focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold text-gold-300 mb-1">Purchase / Tailoring Price (₹)</label>
+                  <input
+                    type="number"
+                    placeholder="e.g. 25000"
+                    value={formData.price || ""}
+                    onChange={(e) => setFormData({ ...formData, price: e.target.value })}
+                    className="w-full bg-royal-900/90 border border-gold-500/30 rounded-xl px-4 py-2 text-sm text-gold-100 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-gold-300 mb-1">Purchased / Ordered On</label>
+                  <input
+                    type="date"
+                    value={formData.purchasedOn || ""}
+                    onChange={(e) => setFormData({ ...formData, purchasedOn: e.target.value })}
+                    className="w-full bg-royal-900/90 border border-gold-500/30 rounded-xl px-4 py-2 text-sm text-gold-100 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-gold-300 mb-1">Purchased From (Boutique / Shop)</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Manyavar Mohey / Sabyasachi Boutique"
+                    value={formData.purchasedFrom || ""}
+                    onChange={(e) => setFormData({ ...formData, purchasedFrom: e.target.value })}
+                    className="w-full bg-royal-900/90 border border-gold-500/30 rounded-xl px-4 py-2 text-sm text-gold-100 focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold text-gold-300 mb-1">Shop / Master Tailor Contact Info</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Masterji Rafiq (+91 98250 00000)"
+                    value={formData.contact || ""}
+                    onChange={(e) => setFormData({ ...formData, contact: e.target.value })}
+                    className="w-full bg-royal-900/90 border border-gold-500/30 rounded-xl px-4 py-2 text-sm text-gold-100 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-gold-300 mb-1">Styling Notes & Matching Jewelry</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Pair with emerald mala, kolhapuri juttis, pocket square"
+                    value={formData.notes || ""}
+                    onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
+                    className="w-full bg-royal-900/90 border border-gold-500/30 rounded-xl px-4 py-2 text-sm text-gold-100 focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              {/* Garment Photos Upload Gallery */}
+              <div>
+                <label className="block text-xs font-semibold text-gold-300 mb-2">Attire Photos & Sketches</label>
+                <div className="flex flex-wrap gap-3 items-center">
+                  {(formData.photos || []).map((img, idx) => (
+                    <div key={idx} className="w-24 h-24 rounded-xl overflow-hidden border border-gold-500/40 relative group">
+                      <img src={img} className="w-full h-full object-cover" />
+                      <button
+                        type="button"
+                        onClick={() => setFormData({ ...formData, photos: formData.photos.filter((_, i) => i !== idx) })}
+                        className="absolute top-1 right-1 bg-red-600/90 text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px] opacity-0 group-hover:opacity-100 transition-opacity"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  ))}
+                  <label className="w-24 h-24 rounded-xl border-2 border-dashed border-gold-500/40 hover:border-gold-400 flex flex-col items-center justify-center cursor-pointer text-gold-400 hover:text-gold-200 transition-colors">
+                    <span className="text-xl">+</span>
+                    <span className="text-[10px] mt-1">Add Image</span>
+                    <input type="file" accept="image/*" onChange={handleAddPhoto} className="hidden" />
+                  </label>
+                </div>
+              </div>
+
+              <div className="flex justify-end pt-4 border-t border-gold-500/20">
+                <button
+                  type="submit"
+                  className="px-8 py-2.5 bg-gradient-to-r from-gold-600 via-gold-500 to-amber-400 text-royal-900 font-serif font-bold text-xs rounded-xl shadow-lg hover:scale-105 transition-all"
+                >
+                  Save Wardrobe for this Rassam ✨
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      );
+    }
+
+    // ==========================================
+    // 6. DECOR & AMBIENCE MANAGEMENT
+    // ==========================================
+    function DecorOverviewView({ eventsList, decorData, setDecorData, onSelectDecor, navigateTo }) {
+      return (
+        <div className="space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gold-500/30 pb-4">
+            <div>
+              <span className="text-xs font-serif uppercase tracking-widest text-gold-400">Floral & Lighting Ambience</span>
+              <h2 className="font-serif text-2xl md:text-3xl font-bold gold-gradient-text">Decor Management</h2>
+              <p className="text-xs text-gold-200/70">Moodboards, stage contracts, floral bills, and links to food catering</p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {eventsList.map((evt) => {
+              const d = decorData[evt.id] || {
+                vendorName: "Not Booked Yet",
+                contactPerson: "—",
+                billAmount: 0,
+                theme: "Traditional Floral",
+                photos: []
+              };
+
+              return (
+                <div
+                  key={evt.id}
+                  onClick={() => onSelectDecor(evt.id)}
+                  className="glass-card rounded-2xl overflow-hidden border border-gold-500/30 hover:border-gold-400 cursor-pointer transition-all duration-300 flex flex-col justify-between group"
+                >
+                  <div className="relative h-40 overflow-hidden">
+                    <img
+                      src={d.photos?.[0] || evt.photo || "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80"}
+                      alt={evt.name}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-royal-950 via-royal-950/40 to-transparent"></div>
+                    <div className="absolute bottom-2 left-3 right-3">
+                      <span className="text-[10px] uppercase font-serif text-gold-400">Rassam Decor</span>
+                      <h3 className="font-serif text-lg font-bold text-white truncate">{evt.name}</h3>
+                    </div>
+                  </div>
+
+                  <div className="p-4 space-y-3 flex-1 flex flex-col justify-between">
+                    <div className="space-y-1 text-xs">
+                      <p className="text-gold-200/80"><strong>Theme:</strong> {d.theme || "Custom Royal Theme"}</p>
+                      <p className="text-gold-200/80"><strong>Vendor:</strong> {d.vendorName}</p>
+                      <p className="text-gold-300 font-serif font-bold text-sm mt-1">Est. Bill: {formatINR(d.billAmount)}</p>
+                    </div>
+
+                    <div className="pt-2 flex items-center justify-between border-t border-gold-500/20 text-xs">
+                      <span className="text-gold-400 font-semibold group-hover:translate-x-1 transition-transform">View Decor Moodboard →</span>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      );
+    }
+
+    function DecorDetailView({ eventId, eventsList, decorData, setDecorData, navigateTo, onBack }) {
+      const event = eventsList.find(e => e.id === eventId) || { name: eventId, venue: "TBD", date: "TBD", time: "TBD" };
+      const current = decorData[eventId] || {
+        vendorName: "",
+        contactPerson: "",
+        billAmount: 0,
+        theme: "",
+        notes: "",
+        photos: []
+      };
+
+      const [formData, setFormData] = useState(current);
+
+      const handleSave = (e) => {
+        e.preventDefault();
+        setDecorData({
+          ...decorData,
+          [eventId]: formData
+        });
+        alert("Decor details & moodboard saved!");
+      };
+
+    //   const handleAddPhoto = (e) => {
+    //     const file = e.target.files[0];
+    //     if (file) {
+    //       const reader = new FileReader();
+    //       reader.onloadend = () => {
+    //         setFormData(prev => ({
+    //           ...prev,
+    //           photos: [...(prev.photos || []), reader.result]
+    //         }));
+    //       };
+    //       reader.readAsDataURL(file);
+    //     }
+    //   };
+    const handleAddPhoto = async (e) => {
+  const file = e.target.files[0];
+  if (file) {
+    const compressed = await compressAndReadImage(file, 900, 0.7);
+    setFormData(prev => ({
+      ...prev,
+      photos: [...(prev.photos || []), compressed]
+    }));
+  }
+};
+
+      return (
+        <div className="space-y-6">
+          <div className="flex items-center justify-between border-b border-gold-500/30 pb-4">
+            <button onClick={onBack} className="text-xs text-gold-400 hover:text-white">
+              ← Back to Decor Overview
+            </button>
+            <div className="text-right">
+              <span className="text-[10px] uppercase tracking-widest text-gold-400 font-serif">Decor & Stage Plan</span>
+              <h2 className="font-serif text-xl font-bold text-white">{event.name}</h2>
+            </div>
+          </div>
+
+          {/* Event Context Info Bar */}
+          <div className="bg-royal-950/80 rounded-2xl p-4 border border-gold-500/30 flex flex-wrap items-center justify-between gap-4 text-xs">
+            <div>
+              <span className="text-gold-400">📅 Date:</span> <strong className="text-white">{event.date}</strong> • <span className="text-gold-400">⏰ Time:</span> <strong className="text-white">{event.time}</strong>
+            </div>
+            <div>
+              <span className="text-gold-400">📍 Venue:</span> <strong className="text-white">{event.venue}</strong>
+            </div>
+            <button
+              type="button"
+              onClick={() => navigateTo("food-detail", eventId)}
+              className="px-3 py-1.5 bg-gradient-to-r from-amber-600 to-gold-500 text-royal-900 font-serif font-bold rounded-lg shadow"
+            >
+              🍲 View Catering Menu for {event.name} →
+            </button>
+          </div>
+
+          {/* Form */}
+          <div className="glass-card rounded-2xl p-6 border border-gold-500/40">
+            <form onSubmit={handleSave} className="space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold text-gold-300 mb-1">Decor Company / Vendor Name</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Royal Orchid Floral Designers"
+                    value={formData.vendorName || ""}
+                    onChange={(e) => setFormData({ ...formData, vendorName: e.target.value })}
+                    className="w-full bg-royal-900/90 border border-gold-500/30 rounded-xl px-4 py-2 text-sm text-gold-100 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-gold-300 mb-1">Contact Person & Phone</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Rajesh Soni (+91 98250 11111)"
+                    value={formData.contactPerson || ""}
+                    onChange={(e) => setFormData({ ...formData, contactPerson: e.target.value })}
+                    className="w-full bg-royal-900/90 border border-gold-500/30 rounded-xl px-4 py-2 text-sm text-gold-100 focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold text-gold-300 mb-1">Estimated Total Decor Bill (₹)</label>
+                  <input
+                    type="number"
+                    placeholder="e.g. 350000"
+                    value={formData.billAmount || ""}
+                    onChange={(e) => setFormData({ ...formData, billAmount: e.target.value })}
+                    className="w-full bg-royal-900/90 border border-gold-500/30 rounded-xl px-4 py-2 text-sm text-gold-100 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-gold-300 mb-1">Theme & Color Palette</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Rajwadi Gold & Emerald with Marigold Canopy"
+                    value={formData.theme || ""}
+                    onChange={(e) => setFormData({ ...formData, theme: e.target.value })}
+                    className="w-full bg-royal-900/90 border border-gold-500/30 rounded-xl px-4 py-2 text-sm text-gold-100 focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-gold-300 mb-1">Decor Specifications & Stage Instructions</label>
+                <textarea
+                  rows="3"
+                  placeholder="e.g. Round tables with brass centerpieces, LED mood lighting, floral entryway arch..."
+                  value={formData.notes || ""}
+                  onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
+                  className="w-full bg-royal-900/90 border border-gold-500/30 rounded-xl px-4 py-2 text-sm text-gold-100 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-gold-300 mb-2">Decor Moodboard & Reference Photos</label>
+                <div className="flex flex-wrap gap-3 items-center">
+                  {(formData.photos || []).map((img, idx) => (
+                    <div key={idx} className="w-28 h-28 rounded-xl overflow-hidden border border-gold-500/40 relative group">
+                      <img src={img} className="w-full h-full object-cover" />
+                      <button
+                        type="button"
+                        onClick={() => setFormData({ ...formData, photos: formData.photos.filter((_, i) => i !== idx) })}
+                        className="absolute top-1 right-1 bg-red-600/90 text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px] opacity-0 group-hover:opacity-100"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  ))}
+                  <label className="w-28 h-28 rounded-xl border-2 border-dashed border-gold-500/40 hover:border-gold-400 flex flex-col items-center justify-center cursor-pointer text-gold-400 hover:text-gold-200">
+                    <span className="text-xl">+</span>
+                    <span className="text-[10px] mt-1">Upload Mood</span>
+                    <input type="file" accept="image/*" onChange={handleAddPhoto} className="hidden" />
+                  </label>
+                </div>
+              </div>
+
+              <div className="flex justify-end pt-3">
+                <button
+                  type="submit"
+                  className="px-8 py-2.5 bg-gradient-to-r from-gold-600 via-gold-500 to-amber-400 text-royal-900 font-serif font-bold text-xs rounded-xl shadow-lg hover:scale-105"
+                >
+                  Save Decor Specifications ✨
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      );
+    }
+
+    // ==========================================
+    // 7. FOOD & CATERING PAGE
+    // ==========================================
+    function FoodOverviewView({ eventsList, foodData, onSelectFood }) {
+      return (
+        <div className="space-y-6">
+          <div className="border-b border-gold-500/30 pb-4">
+            <span className="text-xs font-serif uppercase tracking-widest text-gold-400">Gourmet Feasts</span>
+            <h2 className="font-serif text-2xl md:text-3xl font-bold gold-gradient-text">Food & Catering Planner</h2>
+            <p className="text-xs text-gold-200/70">Plan multi-course menus, live counters, desserts, caterer contacts, and catering bills for each rassam</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {eventsList.map((evt) => {
+              const f = foodData[evt.id] || {
+                caterer: "Not Selected Yet",
+                contactPerson: "—",
+                billAmount: 0,
+                menuTitle: "Custom Cuisine Spread",
+                starters: [],
+                mains: [],
+                desserts: [],
+                beverages: []
+              };
+
+              const totalItems = (f.starters?.length || 0) + (f.mains?.length || 0) + (f.desserts?.length || 0);
+
+              return (
+                <div
+                  key={evt.id}
+                  onClick={() => onSelectFood(evt.id)}
+                  className="glass-card rounded-2xl p-5 border border-gold-500/30 hover:border-gold-400 cursor-pointer transition-all flex flex-col justify-between group"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-2xl">🍲</span>
+                      <span className="bg-royal-950 text-gold-400 border border-gold-500/30 text-[10px] px-2 py-0.5 rounded-full font-serif">
+                        {totalItems} Dishes Configured
+                      </span>
+                    </div>
+                    <h3 className="font-serif text-lg font-bold text-white group-hover:text-gold-300">{evt.name}</h3>
+                    <p className="text-xs text-gold-300/80 mt-1">Caterer: <strong>{f.caterer}</strong></p>
+                    <p className="text-xs text-gold-200/70 mt-0.5 line-clamp-1">{f.menuTitle}</p>
+                  </div>
+
+                  <div className="pt-4 border-t border-gold-500/20 mt-4 flex items-center justify-between">
+                    <span className="font-serif font-bold text-gold-400 text-sm">{formatINR(f.billAmount)}</span>
+                    <span className="text-xs text-gold-300 group-hover:translate-x-1 transition-transform">Customize Menu →</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      );
+    }
+
+    function FoodDetailView({ eventId, eventsList, foodData, setFoodData, navigateTo, onBack }) {
+      const event = eventsList.find(e => e.id === eventId) || { name: eventId, venue: "TBD", date: "TBD", time: "TBD" };
+      const current = foodData[eventId] || {
+        caterer: "",
+        contactPerson: "",
+        billAmount: 0,
+        menuTitle: "",
+        starters: [],
+        mains: [],
+        desserts: [],
+        beverages: []
+      };
+
+      const [formData, setFormData] = useState(current);
+      const [newDish, setNewDish] = useState({ category: "starters", name: "" });
+
+      const handleAddDish = (e) => {
+        e.preventDefault();
+        if (!newDish.name.trim()) return;
+        setFormData(prev => ({
+          ...prev,
+          [newDish.category]: [...(prev[newDish.category] || []), newDish.name.trim()]
+        }));
+        setNewDish({ ...newDish, name: "" });
+      };
+
+      const handleRemoveDish = (category, index) => {
+        setFormData(prev => ({
+          ...prev,
+          [category]: prev[category].filter((_, i) => i !== index)
+        }));
+      };
+
+      const handleSave = (e) => {
+        e.preventDefault();
+        setFoodData({
+          ...foodData,
+          [eventId]: formData
+        });
+        alert("Catering menu and bill details updated!");
+      };
+
+      return (
+        <div className="space-y-6">
+          <div className="flex items-center justify-between border-b border-gold-500/30 pb-4">
+            <button onClick={onBack} className="text-xs text-gold-400 hover:text-white">
+              ← Back to Food Overview
+            </button>
+            <div className="text-right">
+              <span className="text-[10px] uppercase tracking-widest text-gold-400 font-serif">Gourmet Menu</span>
+              <h2 className="font-serif text-xl font-bold text-white">{event.name} Feast</h2>
+            </div>
+          </div>
+
+          {/* Event Context Bar */}
+          <div className="bg-royal-950/80 rounded-2xl p-4 border border-gold-500/30 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div>
+              <span className="text-gold-400">📅 Date:</span> <strong className="text-white">{event.date}</strong> • <span className="text-gold-400">📍 Venue:</span> <strong className="text-white">{event.venue}</strong>
+            </div>
+            <button
+              onClick={() => navigateTo("decor-detail", eventId)}
+              className="px-3 py-1.5 bg-royal-800 text-gold-300 border border-gold-500/30 rounded-lg text-xs"
+            >
+              🌸 Check Matching Decor & Moodboard
+            </button>
+          </div>
+
+          <div className="glass-card rounded-2xl p-6 border border-gold-500/40">
+            <form onSubmit={handleSave} className="space-y-5">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold text-gold-300 mb-1">Catering Company</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Maharaj Shri Caterers"
+                    value={formData.caterer || ""}
+                    onChange={(e) => setFormData({ ...formData, caterer: e.target.value })}
+                    className="w-full bg-royal-900/90 border border-gold-500/30 rounded-xl px-4 py-2 text-sm text-gold-100 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-gold-300 mb-1">Head Chef / Contact Info</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Chef Sanjay (+91 99000 11223)"
+                    value={formData.contactPerson || ""}
+                    onChange={(e) => setFormData({ ...formData, contactPerson: e.target.value })}
+                    className="w-full bg-royal-900/90 border border-gold-500/30 rounded-xl px-4 py-2 text-sm text-gold-100 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-gold-300 mb-1">Total Food Bill (₹)</label>
+                  <input
+                    type="number"
+                    placeholder="e.g. 450000"
+                    value={formData.billAmount || ""}
+                    onChange={(e) => setFormData({ ...formData, billAmount: e.target.value })}
+                    className="w-full bg-royal-900/90 border border-gold-500/30 rounded-xl px-4 py-2 text-sm text-gold-100 focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              {/* Add dish tool */}
+              <div className="bg-royal-950/60 p-4 rounded-xl border border-gold-500/20">
+                <p className="text-xs font-serif font-bold text-gold-300 mb-2">+ Add Dish / Counter to Menu</p>
+                <div className="flex flex-wrap gap-2">
+                  <select
+                    value={newDish.category}
+                    onChange={(e) => setNewDish({ ...newDish, category: e.target.value })}
+                    className="bg-royal-900 text-gold-200 text-xs px-3 py-2 rounded-xl border border-gold-500/30"
+                  >
+                    <option value="starters">Starters & Live Chaat</option>
+                    <option value="mains">Main Course Gravies & Breads</option>
+                    <option value="desserts">Mithai, Sweets & Desserts</option>
+                    <option value="beverages">Beverages, Mocktails & Welcome Drinks</option>
+                  </select>
+                  <input
+                    type="text"
+                    placeholder="e.g. Paneer Tikka in Kulhad, Kaju Katli..."
+                    value={newDish.name}
+                    onChange={(e) => setNewDish({ ...newDish, name: e.target.value })}
+                    className="flex-1 bg-royal-900 text-gold-100 text-xs px-3 py-2 rounded-xl border border-gold-500/30 focus:outline-none min-w-[200px]"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleAddDish}
+                    className="px-4 py-2 bg-gold-500 text-royal-900 font-bold text-xs rounded-xl"
+                  >
+                    Add Dish
+                  </button>
+                </div>
+              </div>
+
+              {/* Categorized Menu Display */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <MenuSection title="🍢 Starters & Live Chaat" items={formData.starters} onRemove={(idx) => handleRemoveDish("starters", idx)} />
+                <MenuSection title="🍲 Main Course & Heritage Dishes" items={formData.mains} onRemove={(idx) => handleRemoveDish("mains", idx)} />
+                <MenuSection title="🍨 Mithai, Sweets & Ice Creams" items={formData.desserts} onRemove={(idx) => handleRemoveDish("desserts", idx)} />
+                <MenuSection title="🍹 Beverages & Welcome Coolers" items={formData.beverages} onRemove={(idx) => handleRemoveDish("beverages", idx)} />
+              </div>
+
+              <div className="flex justify-end pt-3">
+                <button
+                  type="submit"
+                  className="px-8 py-2.5 bg-gradient-to-r from-gold-600 via-gold-500 to-amber-400 text-royal-900 font-serif font-bold text-xs rounded-xl shadow-lg hover:scale-105"
+                >
+                  Save Catering Menu ✨
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      );
+    }
+
+    function MenuSection({ title, items = [], onRemove }) {
+      return (
+        <div className="bg-royal-900/50 p-4 rounded-xl border border-gold-500/20 space-y-2">
+          <h4 className="font-serif text-sm font-bold text-gold-300">{title}</h4>
+          {items.length === 0 ? (
+            <p className="text-[11px] text-gold-400/50 italic">No dishes added yet</p>
+          ) : (
+            <ul className="space-y-1.5">
+              {items.map((item, idx) => (
+                <li key={idx} className="flex items-center justify-between text-xs bg-royal-950/80 px-2.5 py-1.5 rounded-lg border border-gold-500/10">
+                  <span className="text-gold-100">{item}</span>
+                  <button type="button" onClick={() => onRemove(idx)} className="text-red-400 hover:text-red-200 text-xs">✕</button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      );
+    }
+
+    // ==========================================
+    // 8. COMPREHENSIVE FINANCE & BUDGET CALCULATOR
+    // ==========================================
+    function FinanceView({ weddingData, eventsList, familyMembers, decorData, foodData }) {
+      // Calculate Categories
+      const decorTotal = Object.values(decorData).reduce((sum, d) => sum + (Number(d.billAmount) || 0), 0);
+      const foodTotal = Object.values(foodData).reduce((sum, f) => sum + (Number(f.billAmount) || 0), 0);
+      
+      let wardrobeTotal = 0;
+      const wardrobeItems = [];
+      familyMembers.forEach(m => {
+        if (m.wardrobes) {
+          Object.entries(m.wardrobes).forEach(([evtId, w]) => {
+            const price = Number(w.price) || 0;
+            wardrobeTotal += price;
+            if (w.itemTitle) {
+              wardrobeItems.push({
+                member: m.name,
+                event: evtId,
+                title: w.itemTitle,
+                price: price,
+                shop: w.purchasedFrom || "Custom"
+              });
+            }
+          });
+        }
+      });
+
+      const totalSpent = decorTotal + foodTotal + wardrobeTotal;
+      const budget = Number(weddingData.totalBudget) || 5000000;
+      const balanceRemaining = budget - totalSpent;
+      const percentUsed = Math.min(Math.round((totalSpent / budget) * 100), 100);
+
+      return (
+        <div className="space-y-6">
+          <div className="border-b border-gold-500/30 pb-4">
+            <span className="text-xs font-serif uppercase tracking-widest text-gold-400">Master Financial Vault</span>
+            <h2 className="font-serif text-2xl md:text-3xl font-bold gold-gradient-text">Wedding Budget & Bill Aggregator</h2>
+            <p className="text-xs text-gold-200/70">Calculated automatically from your wardrobe receipts, catering, floral decor, and event bills</p>
+          </div>
+
+          {/* Budget Overview Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="glass-card p-5 rounded-2xl border border-gold-500/30 text-center">
+              <p className="text-xs text-gold-400 uppercase tracking-wider font-semibold">Total Allocated Budget</p>
+              <h3 className="font-serif text-2xl md:text-3xl font-black text-white mt-1">{formatINR(budget)}</h3>
+            </div>
+            <div className="glass-card p-5 rounded-2xl border border-gold-500/30 text-center">
+              <p className="text-xs text-gold-400 uppercase tracking-wider font-semibold">Total Expenses Recorded</p>
+              <h3 className="font-serif text-2xl md:text-3xl font-black gold-gradient-text mt-1">{formatINR(totalSpent)}</h3>
+            </div>
+            <div className="glass-card p-5 rounded-2xl border border-gold-500/30 text-center">
+              <p className="text-xs text-gold-400 uppercase tracking-wider font-semibold">Remaining Funds</p>
+              <h3 className={`font-serif text-2xl md:text-3xl font-black mt-1 ${balanceRemaining >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
+                {formatINR(balanceRemaining)}
+              </h3>
+            </div>
+          </div>
+
+          {/* Progress Bar */}
+          <div className="glass-card p-5 rounded-2xl border border-gold-500/30 space-y-2">
+            <div className="flex justify-between text-xs font-semibold">
+              <span className="text-gold-200">Budget Consumption</span>
+              <span className="text-gold-400">{percentUsed}% Allocated</span>
+            </div>
+            <div className="w-full bg-royal-950 h-3 rounded-full overflow-hidden p-0.5 border border-gold-500/30">
+              <div
+                className="h-full bg-gradient-to-r from-emerald-500 via-gold-500 to-amber-400 rounded-full transition-all duration-500"
+                style={{ width: `${percentUsed}%` }}
+              />
+            </div>
+          </div>
+
+          {/* Category Breakdown Tables */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {/* Decor Summary */}
+            <div className="glass-card rounded-2xl p-4 border border-gold-500/30 space-y-3">
+              <div className="flex justify-between items-center border-b border-gold-500/20 pb-2">
+                <h4 className="font-serif text-sm font-bold text-gold-300">🌸 Floral & Decor Bills</h4>
+                <span className="text-xs font-bold text-white">{formatINR(decorTotal)}</span>
+              </div>
+              <div className="space-y-2 max-h-56 overflow-y-auto">
+                {Object.entries(decorData).map(([k, v]) => (
+                  <div key={k} className="flex justify-between items-center text-xs bg-royal-950/60 p-2 rounded-lg">
+                    <span className="text-gold-200 capitalize font-medium">{k}</span>
+                    <span className="text-gold-400">{formatINR(v.billAmount)}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Food Summary */}
+            <div className="glass-card rounded-2xl p-4 border border-gold-500/30 space-y-3">
+              <div className="flex justify-between items-center border-b border-gold-500/20 pb-2">
+                <h4 className="font-serif text-sm font-bold text-gold-300">🍲 Catering & Feast Bills</h4>
+                <span className="text-xs font-bold text-white">{formatINR(foodTotal)}</span>
+              </div>
+              <div className="space-y-2 max-h-56 overflow-y-auto">
+                {Object.entries(foodData).map(([k, v]) => (
+                  <div key={k} className="flex justify-between items-center text-xs bg-royal-950/60 p-2 rounded-lg">
+                    <span className="text-gold-200 capitalize font-medium">{k}</span>
+                    <span className="text-gold-400">{formatINR(v.billAmount)}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Wardrobe Summary */}
+            <div className="glass-card rounded-2xl p-4 border border-gold-500/30 space-y-3">
+              <div className="flex justify-between items-center border-b border-gold-500/20 pb-2">
+                <h4 className="font-serif text-sm font-bold text-gold-300">👗 Wardrobe & Outfits</h4>
+                <span className="text-xs font-bold text-white">{formatINR(wardrobeTotal)}</span>
+              </div>
+              <div className="space-y-2 max-h-56 overflow-y-auto">
+                {wardrobeItems.map((item, i) => (
+                  <div key={i} className="flex justify-between items-center text-xs bg-royal-950/60 p-2 rounded-lg">
+                    <div>
+                      <p className="text-gold-200 font-medium">{item.member}</p>
+                      <p className="text-[10px] text-gold-400/70">{item.title}</p>
+                    </div>
+                    <span className="text-gold-400">{formatINR(item.price)}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // ==========================================
+    // 9. EVENT-BASED ROYAL MUSIC LOUNGE
+    // ==========================================
+    // ==========================================
+// UPGRADED EVENT-BASED ROYAL MUSIC LOUNGE
+// ==========================================
+function MusicLoungeView({ eventsList }) {
+  const [selectedEvent, setSelectedEvent] = useState(eventsList[0]?.id || "garba");
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
+  const [volume, setVolume] = useState(0.8);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [embeddedService, setEmbeddedService] = useState("local"); // 'local', 'spotify', 'youtube'
+
+  // Custom user tracks & backgrounds saved in localStorage
+  const [customSongs, setCustomSongs] = useState(() => {
+    const saved = localStorage.getItem("vivaah_custom_music");
+    return saved ? JSON.parse(saved) : DEFAULT_SONGS;
+  });
+
+  const [eventBackgrounds, setEventBackgrounds] = useState(() => {
+    const saved = localStorage.getItem("vivaah_music_bgs");
+    return saved ? JSON.parse(saved) : {
+      garba: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1600&q=80",
+      haldi: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1600&q=80",
+      jaan: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80",
+      mehndi: "https://images.unsplash.com/photo-1598387993441-a364f854c3e1?auto=format&fit=crop&w=1600&q=80",
+      reception: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1600&q=80"
+    };
+  });
+
+  const audioRef = useRef(null);
+
+  // Sync custom songs to localStorage
+  useEffect(() => {
+    localStorage.setItem("vivaah_custom_music", JSON.stringify(customSongs));
+  }, [customSongs]);
+
+  useEffect(() => {
+    localStorage.setItem("vivaah_music_bgs", JSON.stringify(eventBackgrounds));
+  }, [eventBackgrounds]);
+
+  // Filter songs for active event
+  const currentEventSongs = useMemo(() => {
+    const filtered = customSongs.filter(s => s.event === selectedEvent);
+    return filtered.length > 0 ? filtered : [
+      { id: "fallback", event: selectedEvent, title: "Royal Shehnai Theme", artist: "Wedding Instrumental", duration: "03:30", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" }
+    ];
+  }, [customSongs, selectedEvent]);
+
+  const activeTrack = currentEventSongs[currentTrackIndex] || currentEventSongs[0];
+  const activeBg = eventBackgrounds[selectedEvent] || "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80";
+
+  // Audio Event Listeners
+  useEffect(() => {
+    if (!audioRef.current) return;
+    audioRef.current.volume = volume;
+  }, [volume]);
+
+  useEffect(() => {
+    if (audioRef.current) {
+      if (isPlaying) {
+        audioRef.current.play().catch(e => console.log("Audio play error:", e));
+      } else {
+        audioRef.current.pause();
+      }
+    }
+  }, [isPlaying, activeTrack]);
+
+  const togglePlay = () => {
+    setIsPlaying(!isPlaying);
+  };
+
+  const handleNext = () => {
+    setCurrentTrackIndex((prev) => (prev + 1) % currentEventSongs.length);
+    setIsPlaying(true);
+  };
+
+  const handlePrev = () => {
+    setCurrentTrackIndex((prev) => (prev - 1 + currentEventSongs.length) % currentEventSongs.length);
+    setIsPlaying(true);
+  };
+
+  // Upload Local Audio File (.mp3)
+  const handleUploadSong = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (uploadEvent) => {
+      const newSong = {
+        id: `song-${Date.now()}`,
+        event: selectedEvent,
+        title: file.name.replace(/\.[^/.]+$/, ""),
+        artist: "Uploaded from PC",
+        duration: "Offline Audio",
+        url: uploadEvent.target.result // Base64 audio url
+      };
+      setCustomSongs(prev => [newSong, ...prev]);
+      setCurrentTrackIndex(0);
+      setIsPlaying(true);
+      alert(`"${newSong.title}" added to the ${selectedEvent.toUpperCase()} playlist!`);
+    };
+    reader.readAsDataURL(file);
+  };
+
+  // Upload Custom Background Image for this event
+  const handleUploadBg = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setEventBackgrounds(prev => ({
+          ...prev,
+          [selectedEvent]: reader.result
+        }));
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  // Format MM:SS
+  const formatTime = (secs) => {
+    if (isNaN(secs)) return "00:00";
+    const m = Math.floor(secs / 60);
+    const s = Math.floor(secs % 60);
+    return `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Hidden HTML5 Audio Element */}
+      <audio
+        ref={audioRef}
+        src={activeTrack?.url}
+        onTimeUpdate={() => {
+          if (audioRef.current) {
+            setCurrentTime(audioRef.current.currentTime);
+            setDuration(audioRef.current.duration || 0);
+          }
+        }}
+        onEnded={handleNext}
+      />
+
+      <div className="border-b border-gold-500/30 pb-4 flex flex-col md:flex-row justify-between md:items-center gap-4">
+        <div>
+          <span className="text-xs font-serif uppercase tracking-widest text-gold-400">Aura Lounge</span>
+          <h2 className="font-serif text-2xl md:text-3xl font-bold gold-gradient-text">Wedding Music & Sangeet Lounge</h2>
+          <p className="text-xs text-gold-200/70">Play downloaded local songs or stream Spotify/YouTube right on this page</p>
+        </div>
+
+        {/* Action Buttons */}
+        <div className="flex flex-wrap items-center gap-2">
+          <label className="px-3.5 py-1.5 bg-royal-800 hover:bg-royal-700 border border-gold-500/40 text-gold-200 text-xs rounded-xl cursor-pointer font-serif transition-all">
+            📁 Upload Local Song (.mp3)
+            <input type="file" accept="audio/*" onChange={handleUploadSong} className="hidden" />
+          </label>
+          <label className="px-3.5 py-1.5 bg-royal-800 hover:bg-royal-700 border border-gold-500/40 text-gold-200 text-xs rounded-xl cursor-pointer font-serif transition-all">
+            🖼️ Change Event Background
+            <input type="file" accept="image/*" onChange={handleUploadBg} className="hidden" />
+          </label>
+        </div>
+      </div>
+
+      {/* Event Selector Pill Bar */}
+      <div className="flex overflow-x-auto space-x-2 pb-1 scrollbar-none">
+        {eventsList.map((evt) => (
+          <button
+            key={evt.id}
+            onClick={() => { setSelectedEvent(evt.id); setCurrentTrackIndex(0); }}
+            className={`px-4 py-2 rounded-xl text-xs font-serif whitespace-nowrap transition-all flex items-center space-x-2 ${
+              selectedEvent === evt.id ? "bg-gold-500 text-royal-900 font-bold shadow-lg" : "glass-card text-gold-300 hover:bg-royal-800"
+            }`}
+          >
+            <span>{evt.name}</span>
+          </button>
+        ))}
+      </div>
+
+      {/* Streaming Mode Tabs (Local / Spotify / YouTube) */}
+      <div className="flex bg-royal-950/80 p-1 rounded-xl max-w-md border border-gold-500/30 text-xs font-serif">
+        <button
+          onClick={() => setEmbeddedService("local")}
+          className={`flex-1 py-1.5 rounded-lg transition-all ${embeddedService === 'local' ? 'bg-gold-500 text-royal-900 font-bold' : 'text-gold-300'}`}
+        >
+          🎵 Local & Uploaded Audio
+        </button>
+        <button
+          onClick={() => setEmbeddedService("spotify")}
+          className={`flex-1 py-1.5 rounded-lg transition-all ${embeddedService === 'spotify' ? 'bg-emerald-600 text-white font-bold' : 'text-gold-300'}`}
+        >
+          🟢 Spotify Stream
+        </button>
+        <button
+          onClick={() => setEmbeddedService("youtube")}
+          className={`flex-1 py-1.5 rounded-lg transition-all ${embeddedService === 'youtube' ? 'bg-red-700 text-white font-bold' : 'text-gold-300'}`}
+        >
+          🔴 YouTube Player
+        </button>
+      </div>
+
+      {/* MAIN PLAYER VIEW */}
+      {embeddedService === "local" ? (
+        <div className="relative rounded-3xl overflow-hidden glass-card border border-gold-500/40 p-6 md:p-10 shadow-2xl min-h-[460px] flex flex-col justify-between">
+          {/* Dynamic Background */}
+          <div
+            className="absolute inset-0 bg-cover bg-center transition-all duration-700 filter brightness-[0.35] saturate-150"
+            style={{ backgroundImage: `url(${activeBg})` }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-royal-950 via-royal-950/60 to-transparent"></div>
+
+          {/* Top Info Bar */}
+          <div className="relative z-10 flex justify-between items-center text-xs">
+            <span className="bg-royal-950/90 border border-gold-500/40 px-3 py-1.5 rounded-full text-gold-300 font-serif">
+              🎧 Active Ceremony: <strong className="uppercase text-gold-400 font-bold">{selectedEvent}</strong>
+            </span>
+            <span className="text-gold-300/80 text-[11px]">
+              Track {currentTrackIndex + 1} of {currentEventSongs.length}
+            </span>
+          </div>
+
+          {/* Center Song Animation & Info */}
+          <div className="relative z-10 my-6 text-center space-y-3">
+            <div className="w-28 h-28 mx-auto rounded-full bg-gradient-to-tr from-gold-600 via-amber-400 to-yellow-200 p-1 shadow-2xl">
+              <div className={`w-full h-full bg-royal-900 rounded-full flex items-center justify-center text-4xl ${isPlaying ? 'animate-spin' : ''}`} style={{ animationDuration: '6s' }}>
+                {isPlaying ? "🪕" : "🎵"}
+              </div>
+            </div>
+            <div>
+              <h3 className="font-serif text-2xl md:text-3xl font-bold text-white tracking-wide">{activeTrack?.title}</h3>
+              <p className="text-gold-300 text-sm mt-1">{activeTrack?.artist}</p>
+            </div>
+          </div>
+
+          {/* Control Console */}
+          <div className="relative z-10 max-w-lg mx-auto w-full space-y-4 bg-royal-950/85 backdrop-blur-md p-5 rounded-2xl border border-gold-500/30">
+            {/* Scrubber */}
+            <div className="space-y-1">
+              <input
+                type="range"
+                min="0"
+                max={duration || 100}
+                value={currentTime}
+                onChange={(e) => {
+                  const targetTime = Number(e.target.value);
+                  if (audioRef.current) audioRef.current.currentTime = targetTime;
+                  setCurrentTime(targetTime);
+                }}
+                className="w-full accent-gold-400 cursor-pointer h-2 bg-royal-900 rounded-lg"
+              />
+              <div className="flex justify-between text-[11px] text-gold-400 font-mono">
+                <span>{formatTime(currentTime)}</span>
+                <span>{formatTime(duration)}</span>
+              </div>
+            </div>
+
+            {/* Play/Pause/Skip */}
+            <div className="flex items-center justify-center space-x-6">
+              <button onClick={handlePrev} className="text-gold-300 hover:text-white text-2xl transition-transform active:scale-95">⏮</button>
+              <button
+                onClick={togglePlay}
+                className="w-14 h-14 rounded-full bg-gradient-to-r from-gold-600 via-gold-500 to-amber-400 text-royal-900 font-bold flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-all text-xl"
+              >
+                {isPlaying ? "⏸" : "▶"}
+              </button>
+              <button onClick={handleNext} className="text-gold-300 hover:text-white text-2xl transition-transform active:scale-95">⏭</button>
+            </div>
+
+            {/* Volume Control */}
+            <div className="flex items-center justify-center space-x-2 text-xs text-gold-300 pt-1">
+              <span>🔈</span>
+              <input
+                type="range"
+                min="0"
+                max="1"
+                step="0.05"
+                value={volume}
+                onChange={(e) => setVolume(Number(e.target.value))}
+                className="w-32 accent-gold-400 h-1.5 bg-royal-900 rounded-lg"
+              />
+              <span>🔊</span>
+            </div>
+          </div>
+        </div>
+      ) : embeddedService === "spotify" ? (
+        <div className="glass-card rounded-3xl p-6 border border-emerald-500/40 space-y-4">
+          <p className="text-xs text-emerald-300 font-serif">Direct Spotify Wedding Playlist Stream</p>
+          <div className="rounded-2xl overflow-hidden shadow-2xl">
+            <iframe
+              style={{ borderRadius: "16px" }}
+              src="https://open.spotify.com/embed/playlist/37i9dQZF1DX4WYpdgoIcn6?utm_source=generator&theme=0"
+              width="100%"
+              height="380"
+              frameBorder="0"
+              allowFullScreen=""
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy"
+            ></iframe>
+          </div>
+        </div>
+      ) : (
+        <div className="glass-card rounded-3xl p-6 border border-red-500/40 space-y-4">
+          <p className="text-xs text-red-300 font-serif">YouTube Music & Royal Indian Wedding Live Stream</p>
+          <div className="relative rounded-2xl overflow-hidden aspect-video shadow-2xl">
+            <iframe
+              className="w-full h-full"
+              src="https://www.youtube-nocookie.com/embed/videoseries?list=PLzcxunOM5WFLx7UuS0FvG69Wz4sF8v2-H"
+              title="YouTube Wedding Music"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            ></iframe>
+          </div>
+        </div>
+      )}
+
+      {/* Playlist Tracks List for Active Event */}
+      <div className="glass-card rounded-2xl p-5 border border-gold-500/30">
+        <h4 className="font-serif text-sm font-bold text-gold-300 mb-3">
+          📜 Playlist for {selectedEvent.toUpperCase()} ({currentEventSongs.length} Tracks)
+        </h4>
+        <div className="space-y-2 max-h-56 overflow-y-auto">
+          {currentEventSongs.map((track, idx) => (
+            <div
+              key={track.id || idx}
+              onClick={() => { setCurrentTrackIndex(idx); setIsPlaying(true); }}
+              className={`flex items-center justify-between p-2.5 rounded-xl cursor-pointer text-xs transition-all ${
+                currentTrackIndex === idx ? 'bg-gold-500 text-royal-900 font-bold' : 'bg-royal-950/60 hover:bg-royal-900 text-gold-200'
+              }`}
+            >
+              <div className="flex items-center space-x-3 truncate">
+                <span>{currentTrackIndex === idx && isPlaying ? "🔊" : "▶"}</span>
+                <span className="truncate">{track.title}</span>
+              </div>
+              <span className="text-[11px] opacity-80 shrink-0">{track.artist}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+    // ==========================================
+    // 10. MEDIA VAULT & PHOTOS
+    // ==========================================
+    function GalleryView({ eventsList, galleryPhotos, setGalleryPhotos }) {
+      const [filter, setFilter] = useState("all");
+      const [lightboxImg, setLightboxImg] = useState(null);
+
+    //   const handleUpload = (e) => {
+    //     const file = e.target.files[0];
+    //     if (file) {
+    //       const reader = new FileReader();
+    //       reader.onloadend = () => {
+    //         const newPhoto = {
+    //           id: `g-${Date.now()}`,
+    //           eventId: filter === 'all' ? (eventsList[0]?.id || "wedding") : filter,
+    //           title: "Wedding Celebration Memory",
+    //           url: reader.result,
+    //           type: "photo"
+    //         };
+    //         setGalleryPhotos([newPhoto, ...galleryPhotos]);
+    //       };
+    //       reader.readAsDataURL(file);
+    //     }
+    //   };
+    const handleUpload = async (e) => {
+  const file = e.target.files[0];
+  if (file) {
+    const compressed = await compressAndReadImage(file, 1200, 0.75);
+    const newPhoto = {
+      id: `g-${Date.now()}`,
+      eventId: filter === 'all' ? (eventsList[0]?.id || "wedding") : filter,
+      title: file.name.replace(/\.[^/.]+$/, "") || "Wedding Memory",
+      url: compressed,
+      type: "photo"
+    };
+    setGalleryPhotos(prev => [newPhoto, ...prev]);
+  }
+};
+
+      const filteredPhotos = filter === 'all' ? galleryPhotos : galleryPhotos.filter(p => p.eventId === filter);
+
+      return (
+        <div className="space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gold-500/30 pb-4">
+            <div>
+              <span className="text-xs font-serif uppercase tracking-widest text-gold-400">Media Vault</span>
+              <h2 className="font-serif text-2xl md:text-3xl font-bold gold-gradient-text">Wedding Memories & Photo Vault</h2>
+              <p className="text-xs text-gold-200/70">Upload high-res images and browse photos categorized by every rassam</p>
+            </div>
+
+            <label className="px-5 py-2.5 bg-gradient-to-r from-gold-600 to-gold-400 text-royal-900 font-serif font-bold text-xs rounded-xl shadow-lg hover:scale-105 transition-all cursor-pointer self-start sm:self-auto">
+              + Upload Wedding Memory
+              <input type="file" accept="image/*" onChange={handleUpload} className="hidden" />
+            </label>
+          </div>
+
+          {/* Filter Pills */}
+          <div className="flex overflow-x-auto space-x-2 pb-2 scrollbar-none">
+            <button
+              onClick={() => setFilter("all")}
+              className={`px-4 py-1.5 rounded-full text-xs font-serif whitespace-nowrap transition-all ${
+                filter === 'all' ? "bg-gold-500 text-royal-900 font-bold" : "bg-royal-900/80 text-gold-300 border border-gold-500/20"
+              }`}
+            >
+              All Photos ({galleryPhotos.length})
+            </button>
+            {eventsList.map((evt) => (
+              <button
+                key={evt.id}
+                onClick={() => setFilter(evt.id)}
+                className={`px-4 py-1.5 rounded-full text-xs font-serif whitespace-nowrap transition-all ${
+                  filter === evt.id ? "bg-gold-500 text-royal-900 font-bold" : "bg-royal-900/80 text-gold-300 border border-gold-500/20"
+                }`}
+              >
+                {evt.name}
+              </button>
+            ))}
+          </div>
+
+          {/* Masonry / Grid Gallery */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {filteredPhotos.map((photo) => (
+              <div
+                key={photo.id}
+                onClick={() => setLightboxImg(photo.url)}
+                className="group relative h-64 rounded-2xl overflow-hidden glass-card border border-gold-500/30 cursor-pointer"
+              >
+                <img
+                  src={photo.url}
+                  alt={photo.title}
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-royal-950 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                  <div>
+                    <span className="text-[10px] text-gold-400 uppercase font-serif">{photo.eventId}</span>
+                    <h4 className="text-xs font-bold text-white">{photo.title}</h4>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Lightbox Modal */}
+          {lightboxImg && (
+            <div
+              onClick={() => setLightboxImg(null)}
+              className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-4"
+            >
+              <div className="relative max-w-4xl max-h-[90vh]">
+                <img src={lightboxImg} className="rounded-2xl max-h-[85vh] object-contain border border-gold-500/40" />
+                <button
+                  onClick={() => setLightboxImg(null)}
+                  className="absolute top-3 right-3 bg-royal-900 text-white rounded-full w-8 h-8 flex items-center justify-center border border-gold-500"
+                >
+                  ✕
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    // ==========================================
+    // 11. EDIT MASTER WEDDING DETAILS MODAL
+    // ==========================================
+    function EditWeddingModal({ weddingData, onSave, onClose }) {
+      const [formData, setFormData] = useState({ ...weddingData });
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        onSave(formData);
+      };
+
+      return (
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="w-full max-w-md glass-card rounded-2xl p-6 border border-gold-500/50 shadow-2xl">
+            <div className="flex justify-between items-center border-b border-gold-500/20 pb-3 mb-4">
+              <h3 className="font-serif text-lg font-bold text-gold-300">Edit Wedding Profile</h3>
+              <button onClick={onClose} className="text-gold-400 hover:text-white">✕</button>
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div>
+                <label className="block text-xs font-semibold text-gold-300 mb-1">Groom's Name</label>
+                <input
+                  type="text"
+                  required
+                  value={formData.groomName}
+                  onChange={(e) => setFormData({ ...formData, groomName: e.target.value })}
+                  className="w-full bg-royal-900/90 border border-gold-500/30 rounded-xl px-4 py-2 text-sm text-gold-100 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-gold-300 mb-1">Bride's Name</label>
+                <input
+                  type="text"
+                  required
+                  value={formData.brideName}
+                  onChange={(e) => setFormData({ ...formData, brideName: e.target.value })}
+                  className="w-full bg-royal-900/90 border border-gold-500/30 rounded-xl px-4 py-2 text-sm text-gold-100 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-gold-300 mb-1">Wedding Day Date</label>
+                <input
+                  type="date"
+                  required
+                  value={formData.weddingDate}
+                  onChange={(e) => setFormData({ ...formData, weddingDate: e.target.value })}
+                  className="w-full bg-royal-900/90 border border-gold-500/30 rounded-xl px-4 py-2 text-sm text-gold-100 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-gold-300 mb-1">Total Target Wedding Budget (₹)</label>
+                <input
+                  type="number"
+                  value={formData.totalBudget}
+                  onChange={(e) => setFormData({ ...formData, totalBudget: e.target.value })}
+                  className="w-full bg-royal-900/90 border border-gold-500/30 rounded-xl px-4 py-2 text-sm text-gold-100 focus:outline-none"
+                />
+              </div>
+
+              <div className="flex justify-end space-x-3 pt-3">
+                <button type="button" onClick={onClose} className="px-4 py-2 bg-royal-800 text-gold-300 text-xs rounded-xl">Cancel</button>
+                <button type="submit" className="px-6 py-2 bg-gradient-to-r from-gold-600 to-gold-400 text-royal-900 font-bold font-serif text-xs rounded-xl">Save Changes</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      );
+    }
+
+    // Render Root
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<WeddingApp />);
+  </script>
+</body>
+</html>
+
